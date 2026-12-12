@@ -1,0 +1,823 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GCC School ERP – Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand:#5B2A86;--brand-600:#4B1D6E;--brand-50:#F4EFFA;--brand-100:#E9DFF5;
+  --ink:#1B1A1F;--ink-2:#4A4752;--ink-3:#77737F;--line:#E7E4EC;--bg:#F5F5F8;--card:#FFFFFF;
+  --side:#1C1430;--side-2:#2A1F45;--side-ink:#C9C0DA;
+  --good-bg:#E5F5EA;--good:#18703A;--warn-bg:#FFF3DB;--warn:#8A5A00;--bad-bg:#FDE7E7;--bad:#A3211F;
+  --radius:14px;--shadow:0 1px 2px rgba(20,10,40,.05),0 4px 16px rgba(20,10,40,.05);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg);font-size:14px;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;font-size:inherit;cursor:pointer}
+input,textarea,select{font-family:inherit;font-size:14px}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ---------- Login ---------- */
+.login{min-height:100vh;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);background:#fff}
+.login-brand{background:#1C1430;color:#fff;padding:48px 56px;display:flex;flex-direction:column;justify-content:space-between;gap:40px;position:relative;overflow:hidden}
+.login-brand::after{content:"";position:absolute;right:-160px;bottom:-160px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(116,66,168,.55),rgba(116,66,168,0) 70%)}
+.logo{display:flex;align-items:center;gap:12px;font-weight:700;font-size:17px}
+.logo-mark{width:40px;height:40px;border-radius:11px;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800;font-size:12.5px;letter-spacing:.02em}
+.login-brand h1{font-size:34px;line-height:1.2;margin:0 0 14px;max-width:440px;letter-spacing:-.015em;font-weight:700}
+.login-brand p{font-size:15px;line-height:1.65;color:#BDB3D1;max-width:420px;margin:0}
+.feat{display:flex;flex-direction:column;gap:14px;position:relative;z-index:1}
+.feat div{display:flex;gap:12px;align-items:center;font-size:14px;color:#DDD5EB}
+.feat svg{color:#B592E0}
+.login-foot{font-size:12px;color:#8C82A3;position:relative;z-index:1}
+.login-side{display:flex;align-items:center;justify-content:center;padding:48px 24px}
+.login-card{width:100%;max-width:380px;display:flex;flex-direction:column;gap:20px}
+.login-card h2{font-size:24px;margin:0;letter-spacing:-.01em}
+.pw{position:relative}.pw .input{padding-right:64px}
+.pw button{position:absolute;right:8px;top:7px;height:28px;border:0;background:none;color:var(--brand);font-size:12.5px;font-weight:600}
+.row-between{display:flex;justify-content:space-between;align-items:center;font-size:13px}
+.check{display:flex;gap:8px;align-items:center;color:var(--ink-2)}
+.check input{width:16px;height:16px;accent-color:var(--brand)}
+.btn.block{width:100%;height:44px;justify-content:center;font-size:14px}
+.err{background:var(--bad-bg);color:var(--bad);border-radius:10px;padding:10px 12px;font-size:13px}
+.demo{border:1px solid var(--line);border-radius:12px;background:#FAF9FC;font-size:12.5px}
+.demo summary{padding:11px 14px;cursor:pointer;font-weight:600;color:var(--ink-2);list-style:none;display:flex;justify-content:space-between}
+.demo summary::-webkit-details-marker{display:none}
+.demo-list{padding:0 8px 8px}
+.demo-list button{display:flex;justify-content:space-between;width:100%;border:0;background:none;padding:8px 6px;border-radius:8px;text-align:left;color:var(--ink-2)}
+.demo-list button:hover{background:#fff}
+.demo-list code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--ink)}
+.muted{color:var(--ink-3)}
+.field{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500;color:var(--ink-2)}
+.input{height:42px;border:1px solid #D9D4E2;border-radius:10px;padding:0 12px;background:#fff;color:var(--ink);outline:none;transition:border .15s,box-shadow .15s;width:100%}
+textarea.input{height:auto;padding:10px 12px;resize:vertical;min-height:84px}
+.input:focus{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-100)}
+.role-cards{display:grid;gap:10px}
+.role-card{display:flex;align-items:center;gap:14px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;transition:all .15s}
+.role-card:hover{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-50)}
+.role-ic{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--brand-50);color:var(--brand)}
+.role-card b{display:block;font-size:15px}.role-card span{font-size:12px;color:var(--ink-3)}
+.role-card .go{margin-left:auto;color:var(--ink-3)}
+.link-btn{background:none;border:0;color:var(--brand);font-weight:600;padding:0}
+
+/* ---------- Shell ---------- */
+.shell{display:grid;grid-template-columns:268px 1fr;min-height:100vh}
+.side{background:var(--side);color:var(--side-ink);display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow:hidden}
+.side-top{padding:20px 20px 12px;display:flex;flex-direction:column;gap:14px}
+.side .logo{color:#fff;font-size:16px}
+.side .logo-mark{width:36px;height:36px}
+.role-badge{display:flex;align-items:center;gap:10px;background:var(--side-2);border-radius:10px;padding:10px 12px;font-size:12px}
+.role-badge b{color:#fff;font-size:13px;display:block}
+.nav{flex:1;overflow-y:auto;padding:4px 12px 20px}
+.nav::-webkit-scrollbar{width:6px}.nav::-webkit-scrollbar-thumb{background:#3A2E57;border-radius:3px}
+.nav-group{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8C82A3;padding:16px 10px 6px}
+.nav-item{display:flex;align-items:center;gap:11px;width:100%;border:0;background:none;color:var(--side-ink);padding:9px 10px;border-radius:9px;text-align:left;font-size:13.5px;line-height:1.3}
+.nav-item:hover{background:var(--side-2);color:#fff}
+.nav-item.on{background:#fff;color:var(--brand-600);font-weight:600}
+.nav-item .count{margin-left:auto;font-size:11px;background:#E0475A;color:#fff;border-radius:9px;padding:1px 7px;font-weight:600}
+.side-foot{padding:12px;border-top:1px solid #2C2244}
+.main{min-width:0;display:flex;flex-direction:column}
+.top{position:sticky;top:0;z-index:20;height:60px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:16px;padding:0 24px}
+.burger{display:none;border:0;background:none;border-radius:8px;width:36px;height:36px;place-items:center;color:var(--ink-2)}
+.burger:hover{background:var(--bg)}
+.top-crumb{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--ink-3);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-crumb b{color:var(--ink);font-weight:600}
+.top-crumb .sep{color:#C9C3D3}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:4px}
+.search{position:relative;width:260px;margin-right:8px}
+.search svg{position:absolute;left:10px;top:9px;width:16px;height:16px;color:var(--ink-3)}
+.search input{height:34px;padding-left:34px;padding-right:44px;border-radius:8px;background:#F7F6F9;border-color:#ECE9F0;font-size:13px}
+.search kbd{position:absolute;right:8px;top:7px;font-family:inherit;font-size:11px;color:var(--ink-3);border:1px solid var(--line);border-radius:5px;padding:1px 6px;background:#fff}
+.search-res{position:absolute;top:40px;left:0;width:320px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 40px rgba(20,10,40,.14);padding:6px;display:none;max-height:340px;overflow:auto}
+.search-res.show{display:block}
+.search-res button{display:flex;gap:10px;align-items:center;width:100%;border:0;background:none;padding:9px 10px;border-radius:8px;text-align:left;font-size:13px}
+.search-res button:hover{background:var(--brand-50)}
+.icon-btn{position:relative;width:36px;height:36px;border-radius:8px;border:0;background:none;display:grid;place-items:center;color:var(--ink-2)}
+.icon-btn:hover{background:var(--bg);color:var(--ink)}
+.icon-btn .dot{position:absolute;top:5px;right:4px;min-width:16px;height:16px;border-radius:8px;background:#E0475A;color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center;border:2px solid #fff;padding:0 3px}
+.vsep{width:1px;height:24px;background:var(--line);margin:0 8px}
+.pop{position:absolute;right:0;top:44px;width:340px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 40px rgba(20,10,40,.14);padding:6px;display:none;z-index:30}
+.pop.show{display:block}
+.pop-h{display:flex;justify-content:space-between;align-items:center;padding:8px 10px 6px;font-size:13px;font-weight:600}
+.pop-h button{border:0;background:none;color:var(--brand);font-size:12px;font-weight:600}
+.note-item{display:flex;gap:10px;padding:10px;border-radius:10px}
+.note-item:hover{background:var(--bg)}
+.note-item .ni{width:32px;height:32px;border-radius:9px;background:var(--brand-50);color:var(--brand);display:grid;place-items:center;flex:none}
+.note-item b{font-size:13px;font-weight:600;display:block}.note-item span{font-size:12px;color:var(--ink-3)}
+.avatar{width:32px;height:32px;border-radius:50%;background:var(--brand-100);color:var(--brand-600);display:grid;place-items:center;font-weight:700;font-size:11.5px;flex:none}
+.user-btn{display:flex;align-items:center;gap:10px;border:0;background:none;padding:4px 8px 4px 4px;border-radius:10px;text-align:left}
+.user-btn:hover{background:var(--bg)}
+.user-btn b{display:block;font-size:13px;font-weight:600;line-height:1.2}.user-btn span{font-size:12px;color:var(--ink-3)}
+.user-btn svg{width:14px;height:14px;color:var(--ink-3)}
+.menu{width:260px}
+.menu-head{display:flex;gap:10px;align-items:center;padding:10px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.menu-head b{display:block;font-size:13px}.menu-head span{font-size:12px;color:var(--ink-3)}
+.menu button{display:flex;gap:10px;align-items:center;width:100%;border:0;background:none;padding:9px 10px;border-radius:8px;text-align:left;font-size:13px;color:var(--ink-2)}
+.menu button:hover{background:var(--bg);color:var(--ink)}
+.menu .danger{color:var(--bad)}
+.role-pill{display:inline-block;margin-top:4px;font-size:11px;font-weight:600;background:var(--brand-50);color:var(--brand-600);border-radius:6px;padding:1px 7px}
+.filter{height:36px;border:1px solid var(--line);border-radius:9px;padding:0 10px;background:#fff;font-size:13px;color:var(--ink);font-weight:500}
+
+/* ---------- Content ---------- */
+.content{padding:24px 28px 60px;display:flex;flex-direction:column;gap:20px;max-width:1440px;width:100%}
+.crumb{font-size:12.5px;color:var(--ink-3);display:flex;gap:6px;align-items:center}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.page-head h1{margin:4px 0 0;font-size:26px;letter-spacing:-.01em}
+.page-head p{margin:6px 0 0;color:var(--ink-2);max-width:720px;line-height:1.5}
+.btn{height:38px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:600;font-size:13px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.btn:hover{border-color:#CFC8DA}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.primary:hover{background:var(--brand-600)}
+.btn.sm{height:32px;padding:0 12px;font-size:12.5px;border-radius:8px}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--brand)}
+.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.who-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start}
+.who-card.me{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-50)}
+.who-card .role-ic{width:32px;height:32px;border-radius:9px}
+.who-card b{font-size:12px;color:var(--brand-600);display:block;margin-bottom:2px}
+.who-card div{font-size:13px;line-height:1.45;color:var(--ink-2)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.tab{border:0;background:none;padding:10px 14px;font-weight:600;font-size:13px;color:var(--ink-3);border-bottom:2px solid transparent;white-space:nowrap;margin-bottom:-1px}
+.tab:hover{color:var(--ink)}
+.tab.on{color:var(--brand-600);border-bottom-color:var(--brand)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);min-width:0}
+.card.full{grid-column:1/-1}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px 12px}
+.card-h h3{margin:0;font-size:15px}
+.card-h .sub{font-size:12px;color:var(--ink-3);margin-top:2px}
+.card-b{padding:0 18px 18px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px;display:flex;gap:14px;align-items:flex-start}
+.kpi .ki{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:var(--brand-50);color:var(--brand);flex:none}
+.kpi .kl{font-size:12.5px;color:var(--ink-3)}
+.kpi .kv{font-size:24px;font-weight:700;margin:2px 0;letter-spacing:-.01em}
+.kpi .kn{font-size:12px;color:var(--ink-3)}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:#FAF9FC;text-align:left;font-weight:600;color:var(--ink-3);font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;padding:10px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:11px 14px;border-bottom:1px solid #F0EEF3;vertical-align:middle}
+tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:#FBFAFD}
+td.act{text-align:right;white-space:nowrap}
+.person{display:flex;align-items:center;gap:10px}
+.person .avatar{width:28px;height:28px;font-size:10.5px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.chip.good{background:var(--good-bg);color:var(--good)}
+.chip.warn{background:var(--warn-bg);color:var(--warn)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)}
+.chip.neutral{background:var(--brand-50);color:var(--brand-600)}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.form .wide{grid-column:1/-1}
+.form-foot{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
+.file{height:42px;border:1px dashed #CFC8DA;border-radius:10px;display:flex;align-items:center;gap:8px;padding:0 12px;color:var(--ink-3);background:#FCFBFE}
+.list-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #F0EEF3}
+.list-item:last-child{border-bottom:0}
+.list-item .li{width:34px;height:34px;border-radius:9px;background:var(--brand-50);color:var(--brand);display:grid;place-items:center;flex:none}
+.list-item b{font-weight:600;display:block}
+.list-item span.m{font-size:12px;color:var(--ink-3)}
+.list-item .chip{margin-left:auto}
+.bar-row{display:flex;flex-direction:column;gap:7px;padding:8px 0}
+.bar-row .bl{display:flex;justify-content:space-between;font-size:13px}
+.bar{height:8px;border-radius:99px;background:#EFEBF4;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px}
+.att-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #F0EEF3;flex-wrap:wrap}
+.att-opts{display:flex;gap:6px}
+.att-opts button{width:76px;height:32px;border-radius:8px;border:1px solid var(--line);background:#fff;font-size:12px;font-weight:600;color:var(--ink-3)}
+.att-opts button.P{background:var(--good-bg);color:var(--good);border-color:#9FD3B0}
+.att-opts button.A{background:var(--bad-bg);color:var(--bad);border-color:#F0AFAE}
+.att-opts button.L{background:var(--warn-bg);color:var(--warn);border-color:#F0D08C}
+.att-head{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:12px 14px;background:var(--bg);border-radius:10px;margin-bottom:6px}
+.stat{font-size:12.5px;color:var(--ink-2)}.stat b{font-size:15px;color:var(--ink)}
+.ladder{display:flex;align-items:stretch;gap:0;flex-wrap:wrap}
+.step{flex:1 1 180px;background:#FCFBFE;border:1px solid var(--line);border-radius:12px;padding:14px}
+.step small{font-size:11px;font-weight:700;color:var(--brand);letter-spacing:.06em}
+.step b{display:block;font-size:14px;margin:2px 0 4px}
+.step p{margin:0;font-size:12.5px;color:var(--ink-2);line-height:1.45}
+.step .chip{margin-top:10px}
+.arrow{display:grid;place-items:center;width:34px;color:#B4A9C6;flex:none}
+.side-routes{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.side-routes div{flex:1 1 220px;border:1px dashed #CFC8DA;border-radius:10px;padding:10px 12px;font-size:12.5px;color:var(--ink-2)}
+.success{display:flex;gap:10px;align-items:center;background:var(--good-bg);color:var(--good);border-radius:10px;padding:12px 14px;font-size:13px;font-weight:500}
+.toast-wrap{position:fixed;right:24px;bottom:24px;display:flex;flex-direction:column;gap:10px;z-index:100}
+.toast{background:#1C1430;color:#fff;border-radius:12px;padding:12px 16px;font-size:13px;display:flex;gap:10px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.2);animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.badge-proto{font-size:12px;background:var(--warn-bg);color:var(--warn);border-radius:999px;padding:4px 12px;font-weight:600}
+
+/* ---------- Calendar ---------- */
+.cal-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 18px 10px}
+.cal-nav{display:flex;align-items:center;gap:6px}
+.cal-nav h3{margin:0 10px 0 6px;font-size:18px;letter-spacing:-.01em;min-width:150px}
+.icon-btn.sq{width:32px;height:32px;border:1px solid var(--line)}
+.seg2{display:flex;background:var(--bg);border-radius:9px;padding:3px}
+.seg2 button{border:0;background:none;padding:6px 14px;border-radius:7px;font-size:12.5px;font-weight:600;color:var(--ink-3)}
+.seg2 button.on{background:#fff;color:var(--brand-600);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.cal-legend{display:flex;gap:16px;flex-wrap:wrap;padding:0 18px 14px;font-size:12px;color:var(--ink-2)}
+.cal-legend span{display:flex;align-items:center;gap:6px}.cal-legend i{width:8px;height:8px;border-radius:2px}
+.cal-wrap{display:grid;grid-template-columns:minmax(0,1fr) 280px;border-top:1px solid var(--line)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.cal-head span{padding:10px 10px 8px;font-size:11.5px;font-weight:600;color:var(--ink-3);text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid var(--line)}
+.cal-cell{min-height:112px;border:0;border-right:1px solid #F0EEF3;border-bottom:1px solid #F0EEF3;background:#fff;padding:6px 6px 8px;text-align:left;display:flex;flex-direction:column;gap:4px;min-width:0}
+.cal-cell:nth-child(7n){border-right:0}
+.cal-cell:hover{background:#FBFAFD}
+.cal-cell.wk{background:#FCFBFD}
+.cal-cell.out{background:#FAFAFB}.cal-cell.out .cal-d{color:#BDB8C4}
+.cal-cell.sel{box-shadow:inset 0 0 0 2px var(--brand)}
+.cal-d{font-size:12.5px;font-weight:600;color:var(--ink-2);width:26px;height:26px;display:grid;place-items:center;border-radius:50%}
+.cal-d.today{background:var(--brand);color:#fff}
+.cal-pill{display:block;font-size:11.5px;font-weight:600;border-radius:5px;padding:3px 6px;border-left:3px solid;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal-more{font-size:11px;color:var(--ink-3);padding-left:4px}
+.cal-side{border-left:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:8px}
+.cal-side-h small{display:block;font-size:11px;font-weight:600;color:var(--ink-3);text-transform:uppercase;letter-spacing:.05em}
+.cal-side-h b{font-size:16px}
+.cal-ev{border-left:3px solid;background:var(--bg);border-radius:6px;padding:8px 10px}
+.cal-ev b{display:block;font-size:13px;font-weight:600}.cal-ev span{font-size:12px;color:var(--ink-3)}
+.cal-up{display:flex;gap:10px;align-items:center;border:0;background:none;text-align:left;padding:6px;border-radius:8px}
+.cal-up:hover{background:var(--bg)}
+.cal-up > span:last-child b{display:block;font-size:13px;font-weight:600}.cal-up > span:last-child span{font-size:11.5px;font-weight:600}
+.cal-date{width:40px;height:44px;border-radius:8px;border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10.5px;color:var(--ink-3);text-transform:uppercase;flex:none;background:#fff}
+.cal-date b{font-size:15px;color:var(--ink);line-height:1}
+.year-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;padding:4px 18px 18px}
+.year-m{border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px;text-align:left}
+.year-m:hover{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-50)}
+.year-mh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.year-mh b{font-size:13px}.year-mh span{font-size:11px;color:var(--ink-3)}
+.mini{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;font-size:10.5px;text-align:center}
+.mini .mh{color:var(--ink-3);font-weight:600;padding-bottom:2px}
+.mini .yd{height:22px;display:grid;place-items:center;border-radius:5px;color:var(--ink-2)}
+.mini .yd.today{outline:2px solid var(--brand);outline-offset:-2px}
+.list-month{background:#FAF9FC;font-weight:700;color:var(--brand-600);font-size:12.5px}
+@media (max-width:1100px){.cal-wrap{grid-template-columns:1fr}.cal-side{border-left:0;border-top:1px solid var(--line)}}
+@media (max-width:700px){.cal-cell{min-height:64px}.cal-pill{font-size:0;padding:0;height:6px;border-left:0}.cal-more{display:none}}
+
+/* ---------- Workflow map ---------- */
+.flow-row{display:flex;align-items:center;gap:0;flex-wrap:wrap;row-gap:12px}
+.node{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:150px;box-shadow:var(--shadow)}
+.node small{display:block;font-size:11px;color:var(--ink-3);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.node b{font-size:14px}
+.node.dark{background:var(--brand);color:#fff;border-color:var(--brand)}.node.dark small{color:#E4D7F3}
+.lane{display:grid;grid-template-columns:140px 1fr;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid #F0EEF3}
+.lane:last-child{border-bottom:0}
+.lane-tag{display:flex;align-items:center;gap:8px;font-weight:700}
+.journey{overflow-x:auto}
+.journey table{min-width:1100px}
+.journey td{vertical-align:top;font-size:12.5px;line-height:1.5}
+.journey ul{margin:0;padding-left:16px}
+.journey th.stage{background:var(--brand);color:#fff;text-transform:none;letter-spacing:0;font-size:12.5px}
+.journey th.stage small{display:block;opacity:.75;font-weight:500}
+.rs td{background:#F3F7FE}.rf td{background:#FEF8EE}.rh td{background:#F1F8F3}.rp td{background:#F7F6F9;color:var(--ink-3)}
+.journey td.rl{font-weight:700;background:#fff;white-space:nowrap}
+.proc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+
+@media (max-width:1100px){.grid,.proc{grid-template-columns:1fr}.who{grid-template-columns:1fr}}
+@media (max-width:900px){
+  .shell{grid-template-columns:1fr}
+  .side{position:fixed;left:0;top:0;bottom:0;width:280px;z-index:50;transform:translateX(-100%);transition:transform .2s}
+  .side.open{transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.35)}
+  .burger{display:grid}
+  .top{padding:10px 16px;flex-wrap:wrap}
+  .user-btn div,.user-btn svg,.search,.vsep{display:none}
+  .content{padding:18px 16px 48px}
+  .login{grid-template-columns:1fr}.login-brand{padding:32px 24px}.login-brand h1{font-size:30px}
+  .form{grid-template-columns:1fr}
+  .lane{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toast-wrap" id="toasts"></div>
+<script>
+const LK = {
+      'Dashboard (Home)': ['Sees own summary', 'Sees own batches and pending work', 'Sees the whole institute'],
+      'My Profile & Account': ['Fills own profile and uploads documents', 'Fills own profile and applies for own leave', 'Views profiles (under Programme Structure & Batches and Faculty Management)'],
+      'Enrolment & Onboarding': ['Submits enrolment form and documents', 'Not applicable', 'Verifies documents and approves enrolment'],
+      'Programme Structure & Batches': ['Views own programme structure', 'Views allotted batches, papers and students', 'Creates batches, maps papers, allocates students and faculty'],
+      'Academic Calendar': ['Views calendar', 'Views calendar', 'Publishes calendar'],
+      'Courses & Course Material': ['Views session plan, material and topic status', 'Uploads session plan and material, marks topics completed', 'Monitors syllabus coverage for each faculty'],
+      'Timetable & Classes': ['Views timetable and gets change alerts', 'Requests extra class, reschedule or substitute', 'Publishes timetable, approves requests, allocates substitute'],
+      'Attendance': ['Views attendance and shortage alerts', 'Marks attendance, sends correction request', 'Monitors, edits on behalf, approves corrections'],
+      'LMS, Exams & Results': ['Takes exams in LMS, gets result by email', 'Evaluates, adds remarks, sends result to student and parent', 'Approves exam schedule, releases results'],
+      'Professional Exam Tracker (ACCA / CPA / EA)': ['Enters bookings and results', 'Marks exam readiness for each student', 'Tracks bookings and pass rates'],
+      'Skill Labs & Tool Certifications': ['Attends labs, submits practicals, downloads certificate', 'Evaluates practicals and enters scores', 'Monitors progress by batch'],
+      'British Council English for Work': ['Views schedule, progress and certificate', 'Not applicable (attendance is under Attendance)', 'Monitors progress by batch'],
+      'AIMA PGCM (1-Year, AICTE Approved)': ['Views registration, schedule and results', 'Not applicable', 'Monitors registration and results'],
+      'Fees & Finance': ['Views bills, pays fees, tracks refund', 'Not applicable', 'Tracks dues, approves scholarship, discount and refund'],
+      'Documents & Certificates': ['Downloads documents, requests certificate', 'Not applicable', 'Uploads policies, approves requests, issues certificates'],
+      'Applications & Requests': ['Applies and tracks status', 'Approves leave / on-duty at first level', 'Gives final approval, approves batch change, deferral and withdrawal'],
+      'Faculty Feedback': ['Gives feedback', 'Views own feedback summary', 'Views feedback for every faculty'],
+      'Mentoring & Parent Connect': ['Views mentor, gives session feedback', 'Runs sessions, logs parent connect', 'Allocates mentors, views parent communication log'],
+      'Support & Escalation Matrix': ['Raises ticket, escalates if unresolved, tracks level', 'Replies at Level 1, escalates with case notes', 'Resolves at Level 2, reassigns, sets the matrix and time limits'],
+      'Notices & Events': ['Reads notices and gets alerts', 'Posts notice to own batch', 'Publishes institute notices and events'],
+      'Achievements & Student Life': ['Registers for clubs, views showcase', 'Not applicable', 'Approves achievements for showcase'],
+      'Faculty SOP': ['Not applicable', 'Reads, accepts and follows the SOP', 'Publishes SOP, tracks acceptance and compliance'],
+      'Faculty Management': ['Not applicable', 'Applies for own leave (under My Profile & Account)', 'Approves faculty leave, views workload'],
+      'Users & Access': ['Not applicable', 'Not applicable', 'Creates logins and sets access rights']
+    };
+    // Panel builders: K kpis, T table, F form, L list, P progress, M mark attendance, LAD ladder, ACK SOP accept
+    const K = (title, items) => ({ t: 'K', title, items });
+    const T = (title, cols, rows, act) => ({ t: 'T', title, cols, rows, act });
+    const F = (title, fields, submit) => ({ t: 'F', title, fields, submit: submit || 'Submit' });
+    const L = (title, items) => ({ t: 'L', title, items });
+    const P = (title, items) => ({ t: 'P', title, items });
+    const M = (title, names) => ({ t: 'M', title, names });
+    const LAD = () => ({ t: 'LAD', title: 'Escalation path' });
+    const ACK = () => ({ t: 'ACK', title: 'SOP acceptance' });
+    const ST = ['Aarav Shah', 'Diya Nair', 'Kabir Mehta', 'Ananya Rao', 'Rohan Gupta', 'Isha Kapoor', 'Vikram Joshi', 'Sara Thomas'];
+    const TT = T('Weekly timetable · Batch A2', ['Time', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri'], [['09:00', 'FR · Room 204', 'AA · Room 204', 'FR · Room 204', 'FM · Room 206', 'Mock test (LMS)'], ['10:45', 'AA · Room 204', 'FM · Room 206', 'Excel lab · Lab 2', 'AA · Room 204', 'Doubt-clearing'], ['13:30', 'English for Work', 'Power BI lab', 'English for Work', 'FR revision', 'Mentoring hour']]);
+    const CAL = T('Upcoming dates', ['Date', 'Event', 'Type', 'Status'], [['12 Dec 2026', 'FR mock exam 2', 'Assessment', 'Scheduled'], ['18 Dec 2026', 'Industry visit: Big 4 office', 'Event', 'Upcoming'], ['25 Dec 2026', 'Christmas', 'Holiday', 'Published'], ['9 Jan 2027', 'Finthon 2027', 'Event', 'Upcoming'], ['20 Feb 2027', 'Trimester II ends', 'Trimester', 'Published'], ['2–6 Mar 2027', 'ACCA March sitting', 'Professional exam', 'Published']]);
+    const SCR = {
+      student: {
+        'Dashboard (Home)': [K('At a glance', [['Attendance', '91%', 'FR 94 · AA 88 · FM 90'], ["Today's classes", '3', 'Next: FR at 09:00'], ['Trimester II progress', '58%', '3 papers in progress'], ['ACCA March sitting', '84 days', 'FR, AA booked'], ['Pending tasks', '4', '2 mocks · 1 assignment · 1 form'], ['Open tickets', '1', 'Level 1 · Faculty']]), T("Today's classes", ['Time', 'Subject', 'Faculty', 'Room', 'Status'], [['09:00', 'FR – Financial Reporting', 'Prof. Neha Iyer', '204', 'Attended'], ['10:45', 'AA – Audit & Assurance', 'Mr. Arjun Das', '204', 'Upcoming'], ['13:30', 'English for Work', 'British Council', 'Lab 1', 'Upcoming']], ['Recording', 'Opened']), P('Subject-wise attendance', [['FR – Financial Reporting', 94], ['AA – Audit & Assurance', 88], ['FM – Financial Management', 90], ['Skill lab: Advanced Excel', 82]]), L('Notices and events', [['FR mock exam 2 on 12 Dec', 'Exam notice · 2 hours ago', 'New'], ['Industry visit on 18 Dec', 'Event · yesterday', 'New'], ['Fee instalment 3 due 15 Dec', 'General · 3 days ago', 'Due']]), T('My open tickets', ['Ticket', 'Subject', 'Level', 'Time left', 'Status'], [['T-1042', 'FR mock score not updated', 'L1 · Faculty', '6 hours', 'Under Process']]), L('Quick links', [['KCG LMS', 'Auto sign-on', ''], ['British Council portal', 'English for Work', ''], ['ACCA myACCA portal', 'Professional body', ''], ['GCC on Instagram and Facebook', 'Student pages', '']])],
+        'My Profile & Account': [F('Personal details', ['Full name|text|Aarav Shah', 'Date of birth|date', 'Mobile (verified)|tel|+91 98xxxxxx10', 'Email (verified)|email|aarav@example.com', 'Address|area|House, street, city, PIN'], 'Save changes'), F('Family and guardian', ['Guardian name|text', 'Relation|select|Father,Mother,Guardian', 'Guardian mobile|tel', 'Guardian email (results go here)|email'], 'Save'), F('Professional body IDs', ['ACCA ID|text|e.g. 1234567', 'NASBA / state board ID|text', 'PTIN|text'], 'Save IDs'), F('Bank details (refunds / stipend)', ['Account holder|text', 'Account number|text', 'IFSC|text'], 'Save bank details'), T('Documents', ['Document', 'Uploaded on', 'Status'], [['Aadhaar (KYC)', '2 Aug 2026', 'Verified'], ['Class XII mark sheet', '2 Aug 2026', 'Verified'], ['B.Com mark sheet', '—', 'Pending'], ['Passport photo', '2 Aug 2026', 'Verified']], ['Upload', 'Uploaded']), F('Login security', ['Current password|password', 'New password|password', 'Confirm new password|password'], 'Change password')],
+        'Enrolment & Onboarding': [P('Onboarding progress', [['Profile and enrolment form', 100], ['Documents verified', 75], ['Declarations signed', 67], ['Orientation attended', 100]]), K('Allocation', [['Programme', 'AEIAP', 'ACCA pathway'], ['Batch', 'A2', '2026–27'], ['Trimester', 'II', 'Dec–Feb'], ['Student ID', 'GCC-26-0142', 'ID card ready']]), T('Declarations', ['Declaration', 'Version', 'Status'], [['Enrolment declaration', 'v1 · Aug 2026', 'Signed'], ['Student handbook and policies', 'v2 · Nov 2026', 'Pending'], ['Attendance policy (90% minimum)', 'v1 · Aug 2026', 'Signed']], ['Sign digitally', 'Signed']), T('Orientation', ['Session', 'Date', 'Attendance', 'Recording'], [['Welcome and programme overview', '5 Aug 2026', 'Present', 'Available'], ['LMS and ERP walkthrough', '6 Aug 2026', 'Present', 'Available']]), K('Orientation quiz', [['Pre-orientation', '6/10', '5 Aug'], ['Post-orientation', '9/10', '7 Aug']])],
+        'Programme Structure & Batches': [T('AEIAP · ACCA pathway', ['Trimester', 'ACCA papers', 'Skill track', 'Alongside'], [['I', 'FR, AA', 'MS Office, Advanced Excel', 'British Council English for Work'], ['II', 'FM, PM', 'Data Analytics, Power BI', 'AIMA PGCM'], ['III', 'SBR, SBL', 'AI for Finance / Accounting', 'AIMA PGCM'], ['IV', 'AAA, AFM', 'SAP FI CO, QuickBooks, NetSuite', 'AIMA PGCM']]), T('Other programmes', ['Programme', 'Structure'], [['AEUAP · CPA', 'Trimester I–IV: FAR, AUD, REG, BAR'], ['AEUTP · EA', '6-week blocks: Individual Tax, Business Tax, Representation; then 8 months on-job training']]), T('Syllabus downloads', ['Paper', 'File'], [['FR – Financial Reporting', 'PDF · 1.2 MB'], ['AA – Audit & Assurance', 'PDF · 0.9 MB'], ['FM – Financial Management', 'PDF · 1.1 MB']], ['Download', 'Downloaded'])],
+        'Academic Calendar': [K('Key dates', [['Trimester II', '1 Dec – 20 Feb', '2026–27'], ['Next ACCA sitting', '2–6 Mar', '2027'], ['Holidays this month', '2', '25 Dec, 31 Dec'], ['Events this month', '2', 'Industry visit, Finthon prep']]), CAL],
+        'Courses & Course Material': [T('Trimester II papers', ['Paper', 'Faculty', 'Session plan', 'Material', 'Topics done'], [['FR – Financial Reporting', 'Prof. Neha Iyer', 'Published', 'Published', '14 / 22'], ['AA – Audit & Assurance', 'Mr. Arjun Das', 'Published', 'Published', '9 / 18'], ['FM – Financial Management', 'Ms. Priya Sen', 'Published', 'Draft', '6 / 20']], ['Open', 'Opened']), P('FR topic completion', [['Conceptual framework', 100], ['IFRS 15 Revenue', 100], ['IFRS 16 Leases', 60], ['Group accounts', 0]])],
+        'Timetable & Classes': [TT, L('Class changes', [['AA on Thu moved to 14:00', 'Reschedule · by Mr. Arjun Das', 'Changed'], ['FR revision class added Sat 10:00', 'Extra class', 'New'], ['FM on Tue 10:45 cancelled', 'Cancellation · faculty on leave', 'Cancelled']]), T('Class recordings (LMS)', ['Date', 'Class', 'Length'], [['9 Dec', 'FR – IFRS 16 Leases', '1 h 24 m'], ['8 Dec', 'AA – Audit risk', '1 h 15 m']], ['Watch', 'Opened'])],
+        'Attendance': [K('Summary', [['Overall', '91%', 'Minimum 90%'], ['Classes held', '86', 'This trimester'], ['Attended', '78', 'Incl. approved leave'], ['Shortage alerts', '1', 'Skill lab']]), T('Subject-wise', ['Subject', 'Held', 'Attended', '%', 'Status'], [['FR – Financial Reporting', '32', '30', '94%', 'OK'], ['AA – Audit & Assurance', '26', '23', '88%', 'Low'], ['FM – Financial Management', '20', '18', '90%', 'OK'], ['Advanced Excel lab', '11', '9', '82%', 'Shortage'], ['English for Work', '14', '13', '93%', 'OK']]), T('Attendance log', ['Date', 'Course', 'Status', 'Remarks'], [['9 Dec', 'FR', 'Present', ''], ['8 Dec', 'AA', 'Present', 'Revision class'], ['5 Dec', 'Excel lab', 'Absent', ''], ['4 Dec', 'FM', 'Approved leave', 'Medical']])],
+        'LMS, Exams & Results': [L('KCG LMS', [['Open LMS (auto sign-on)', 'All tests and exams are taken in the LMS', '']]), T('Exams and tests', ['Exam', 'Type', 'Date', 'Status'], [['FR topic test: IFRS 16', 'Topic test', '10 Dec', 'Upcoming'], ['FR mock 2', 'Mock exam', '12 Dec', 'Scheduled'], ['AA practice set 4', 'Practice', 'Any time', 'Upcoming'], ['Trimester II exam', 'Trimester', '15 Feb', 'Scheduled']], ['Start in LMS', 'Opened']), T('Results (also sent by email)', ['Exam', 'Score', 'Faculty remarks', 'Emailed'], [['FR mock 1', '62 / 100', 'Work on consolidation', 'Sent'], ['AA topic test 3', '18 / 25', 'Good risk analysis', 'Sent'], ['ACCA FR (Sep 2026)', '58', 'Pass', 'Sent']]), T('Assignments', ['Assignment', 'Due', 'Status'], [['FM case study 2', '14 Dec', 'Pending'], ['AA audit plan', '2 Dec', 'Evaluated']], ['Submit', 'Submitted']), K('Admit card', [['Trimester II exam', 'Ready', 'Download from 1 Feb']])],
+        'Professional Exam Tracker (ACCA / CPA / EA)': [P('ACCA qualification progress', [['Applied Skills (FR, AA, FM, PM)', 25], ['Strategic Professional', 0], ['Exemptions recorded (BT, MA, FA, LW, TX)', 100]]), T('Exam bookings', ['Paper', 'Sitting', 'Readiness', 'Result'], [['FR', 'Sep 2026', 'Ready', 'Passed'], ['AA', 'Mar 2027', 'Not ready', 'Booked'], ['FM', 'Mar 2027', 'Ready', 'Booked']]), F('Add a booking or result', ['Paper|select|AA,FM,PM,SBR', 'Sitting|select|Mar 2027,Jun 2027,Sep 2027', 'Result (after exam)|text|Marks'], 'Save entry')],
+        'Skill Labs & Tool Certifications': [T('Tools', ['Tool', 'Next lab', 'Practical', 'Score', 'Certificate'], [['Advanced Excel', 'Wed 10:45', 'Submitted', '78', 'Issued'], ['Power BI', 'Tue 13:30', 'Pending', '—', 'Pending'], ['AI for Finance', 'Trimester III', '—', '—', 'Pending'], ['SAP FI CO', 'Trimester IV', '—', '—', 'Pending']], ['Download', 'Downloaded'])],
+        'British Council English for Work': [K('Programme', [['Level (placement)', 'B1', 'Test on 6 Aug'], ['Week', '9 of 18', 'Batch BC-3'], ['Assessments', '3 / 6', 'Done']]), P('Modules', [['Workplace communication', 100], ['Emails and reports', 70], ['Meetings and presentations', 20]]), L('Completion certificate', [['Available after week 18', 'Issued by British Council', 'Pending']])],
+        'AIMA PGCM (1-Year, AICTE Approved)': [K('Registration', [['AIMA ID', 'PG-26-8812', 'Registered'], ['Subjects', '8', '4 this term']]), T('Subjects and exams', ['Subject', 'Assignment due', 'Exam', 'Result'], [['Principles of Management', '15 Dec', '10 Jan', '—'], ['Business Communication', '20 Dec', '12 Jan', '—'], ['Managerial Economics', 'Submitted', '8 Nov', 'Passed']])],
+        'Fees & Finance': [K('Fee summary', [['Programme fee', '₹ [AMOUNT]', 'AEIAP 2026–27'], ['Paid', '₹ [AMOUNT]', '2 of 4 instalments'], ['Due', '₹ [AMOUNT]', 'by 15 Dec'], ['Scholarship', '10%', 'Merit']]), T('Instalments', ['Instalment', 'Due date', 'Amount', 'Status'], [['1', '1 Aug 2026', '₹ [AMOUNT]', 'Paid'], ['2', '1 Oct 2026', '₹ [AMOUNT]', 'Paid'], ['3', '15 Dec 2026', '₹ [AMOUNT]', 'Due'], ['4', '15 Feb 2027', '₹ [AMOUNT]', 'Upcoming']], ['Pay (UPI / card)', 'Paid']), T('Receipts and other fees', ['Item', 'Date', 'Status'], [['Receipt – Instalment 2', '1 Oct', 'Issued'], ['ACCA exam fee – AA', '20 Nov', 'Paid'], ['Education loan EMI', 'Monthly', 'Active'], ['Late fine', '—', 'None']], ['Download', 'Downloaded'])],
+        'Documents & Certificates': [T('My documents', ['Document', 'Type'], [['Admission letter', 'PDF'], ['Student handbook and policies', 'PDF'], ['Student ID card', 'PDF']], ['Download', 'Downloaded']), F('Request a certificate', ['Certificate|select|Bonafide certificate,Fee certificate,Programme completion', 'Purpose|text|e.g. bank loan', 'Copies|number|1'], 'Send request'), T('My requests', ['Request', 'Date', 'Status'], [['Bonafide certificate', '2 Dec', 'Approved'], ['Fee certificate', '8 Dec', 'Pending']])],
+        'Applications & Requests': [F('New application', ['Type|select|Leave,On-duty,Batch change,Deferral,Withdrawal', 'From|date', 'To|date', 'Reason|area|Reason for the request', 'Supporting document|file'], 'Submit application'), L('Before you apply', [['Batch change or deferral', 'Additional cost shown before you submit [TBD]', 'Info'], ['Withdrawal', 'Cost / penalty shown before you submit [TBD]', 'Info']]), T('My requests', ['Request', 'Dates', 'Stage', 'Approver', 'Status'], [['Leave', '4 Dec', 'Final', 'Dr. R. Menon (HOI)', 'Approved'], ['On-duty (Finthon)', '9 Jan', 'Level 1', 'Prof. Neha Iyer', 'Pending']]), F('Completion / exit survey', ['Overall experience|select|5 – Excellent,4,3,2,1', 'What should we improve?|area'], 'Submit survey')],
+        'Faculty Feedback': [F('Trimester II feedback', ['Faculty|select|Prof. Neha Iyer (FR),Mr. Arjun Das (AA),Ms. Priya Sen (FM)', 'Teaching clarity|select|5,4,3,2,1', 'Doubt solving|select|5,4,3,2,1', 'This week\'s sessions|select|Very useful,Useful,Not useful', 'Comments|area'], 'Submit feedback'), T('Feedback given', ['Faculty', 'Period', 'Status'], [['Prof. Neha Iyer', 'Week 49', 'Submitted'], ['Mr. Arjun Das', 'Week 49', 'Pending']])],
+        'Mentoring & Parent Connect': [L('My mentor', [['Prof. Neha Iyer', 'Mentor · Fridays 13:30 · neha.iyer@gccschool.in', 'Mentor']]), T('Mentoring sessions', ['Date', 'Agenda', 'Status'], [['6 Dec', 'Mock 1 review and study plan', 'Completed'], ['13 Dec', 'ACCA AA readiness', 'Scheduled']], ['Give feedback', 'Feedback sent']), L('Parent connect', [['Progress shared with parent', 'Email · 30 Nov', 'Sent']])],
+        'Support & Escalation Matrix': [LAD(), F('Raise a ticket', ['Category|select|Class doubt,Attendance correction,Result query,Material,Fee / refund (Accounts),LMS / ERP login (Tech Support),Suggestion', 'Subject|text|Short title', 'Details|area|Describe the problem', 'Attachment|file'], 'Raise ticket'), T('My tickets', ['Ticket', 'Subject', 'Level · Owner', 'Time left', 'Status'], [['T-1042', 'FR mock score not updated', 'L1 · Prof. Neha Iyer', '6 h', 'Under Process'], ['T-1031', 'Attendance missing 28 Nov', 'L1 · Mr. Arjun Das', '—', 'Closed'], ['T-1019', 'Batch timing clash', 'L2 · HOI', '1 day', 'Need to Clarify']], ['Escalate', 'Escalated'])],
+        'Notices & Events': [L('Notices', [['FR mock exam 2 on 12 Dec', 'Exam notice · 9 Dec', 'Exam'], ['Fee instalment 3 due 15 Dec', 'General · 7 Dec', 'General'], ['Library timings extended', 'General · 5 Dec', 'General']]), L('Events', [['Industry visit: Big 4 office', '18 Dec · Upcoming', 'Event'], ['Finthon 2027', '9 Jan · Register by 20 Dec', 'Event'], ['Guest session: IFRS updates', '28 Nov · Happened', 'Past']]), F('Alert preferences', ['Email|select|On,Off', 'WhatsApp|select|On,Off', 'App notifications|select|On,Off'], 'Save')],
+        'Achievements & Student Life': [L('Student showcase', [['Diya Nair – ACCA FR prize, India', 'Sep 2026 sitting', 'Featured'], ['Team A2 – Finthon runners-up', 'Jan 2026', 'Featured']]), T('Clubs and committees', ['Club', 'Meets', 'Seats'], [['Finance club', 'Fri 16:00', '12 left'], ['Cultural committee', 'Wed 16:00', '8 left']], ['Register', 'Registered']), L('Alumni connect', [['Alumni network', 'Mentors from Big 4 and MNCs', '']])]
+      },
+      faculty: {
+        'Dashboard (Home)': [K('Today', [["Today's classes", '3', 'FR · A2, A3'], ['Attendance to mark', '2', 'Before class ends'], ['Results to send', '18', 'FR mock 1'], ['Tickets assigned', '4', '1 near time limit'], ['Syllabus coverage', '64%', 'FR · against plan'], ['SOP', 'Pending', 'v2.1 not accepted']]), T("Today's classes", ['Time', 'Paper', 'Batch', 'Room', 'Attendance'], [['09:00', 'FR', 'A2', '204', 'Marked'], ['11:45', 'FR', 'A3', '205', 'Not marked'], ['15:00', 'FR revision', 'A2', '204', 'Not marked']], ['Mark now', 'Marked']), T('Pending evaluations', ['Exam / assignment', 'Batch', 'Submissions', 'Due'], [['FR mock 1', 'A2', '24', '11 Dec'], ['FR case study 3', 'A3', '19', '13 Dec']], ['Evaluate', 'Opened']), L('Notices', [['Trimester II marks due 25 Feb', 'From HOI', 'Due'], ['Industry visit 18 Dec', 'Event', 'Event']])],
+        'My Profile & Account': [F('Personal details', ['Full name|text|Prof. Neha Iyer', 'Mobile|tel', 'Email|email', 'Qualifications|area|ACCA, M.Com'], 'Save'), T('Papers taught', ['Programme', 'Paper / section'], [['AEIAP', 'FR – Financial Reporting'], ['AEUAP', 'FAR']]), F('Apply for leave', ['Type|select|Casual,Medical,On-duty', 'From|date', 'To|date', 'Reason|area'], 'Apply'), T('My leave', ['Dates', 'Type', 'Status'], [['20 Nov', 'Casual', 'Approved'], ['24 Dec', 'Casual', 'Pending']])],
+        'Programme Structure & Batches': [T('My batches', ['Batch', 'Programme', 'Paper', 'Students', 'Trimester'], [['A2', 'AEIAP', 'FR', '32', 'II'], ['A3', 'AEIAP', 'FR', '29', 'II'], ['U1', 'AEUAP', 'FAR', '24', 'I']]), T('Students · Batch A2', ['Student', 'Attendance', 'Mock avg', 'ACCA status'], [[ST[0], '91%', '62', 'FR passed'], [ST[1], '97%', '81', 'FR passed'], [ST[2], '84%', '48', 'At risk'], [ST[3], '93%', '70', 'Booked AA']], ['View profile', 'Opened'])],
+        'Academic Calendar': [CAL],
+        'Courses & Course Material': [P('Syllabus coverage against plan', [['FR · A2', 64], ['FR · A3', 58], ['FAR · U1', 41]]), T('Session plan · FR · A2', ['Topic', 'Planned', 'Material', 'Status'], [['IFRS 15 Revenue', '2 Dec', 'Uploaded', 'Completed'], ['IFRS 16 Leases', '9 Dec', 'Uploaded', 'In progress'], ['Group accounts I', '16 Dec', 'Draft', 'Pending'], ['Group accounts II', '23 Dec', '—', 'Pending']], ['Mark done', 'Done']), F('Upload material or recording', ['Paper|select|FR · A2,FR · A3,FAR · U1', 'Topic|text', 'Type|select|Session plan,Course material,Class recording', 'File|file'], 'Upload')],
+        'Timetable & Classes': [TT, F('Class request', ['Request|select|Extra class,Doubt-clearing,Revision,Reschedule,Cancellation,Substitute faculty', 'Batch|select|A2,A3,U1', 'Date|date', 'Time|time', 'Reason|area'], 'Send to HOI'), T('My requests', ['Request', 'Date', 'Status'], [['Revision class · A2', 'Sat 13 Dec', 'Approved'], ['Substitute for 24 Dec', '24 Dec', 'Pending']])],
+        'Attendance': [M('Mark attendance', ST), T('Shortage list (below 90%)', ['Student', 'Batch', 'Attendance', 'Status'], [[ST[2], 'A2', '84%', 'Shortage'], [ST[6], 'A3', '86%', 'Shortage']], ['Alert student, parent, mentor', 'Alerts sent']), T('Correction requests to HOI', ['Class', 'Student', 'Change', 'Status'], [['FR · 2 Dec', ST[4], 'Absent → Present', 'Pending']]), L('Reports', [['Batch-wise attendance report', 'Excel / PDF', 'Download']])],
+        'LMS, Exams & Results': [T('LMS exams', ['Exam', 'Type', 'Batch', 'Date', 'Status'], [['FR topic test: IFRS 16', 'Topic', 'A2', '10 Dec', 'Draft'], ['FR mock 2', 'Mock', 'A2, A3', '12 Dec', 'Published'], ['Practice set 5', 'Practice', 'A2', 'Open', 'Published']], ['Preview', 'Previewed']), T('Results · FR mock 1 · A2', ['Student', 'Score', 'Weak topics', 'Remarks'], [[ST[0], '62', 'Consolidation', 'Revise groups'], [ST[1], '81', '—', 'Excellent'], [ST[2], '48', 'Leases, groups', 'Attend revision'], [ST[3], '70', 'Revenue', 'Good']], ['Send to student + parent', 'Sent']), T('Email log', ['To', 'Result', 'Status'], [['aarav@example.com', 'FR mock 1', 'Delivered'], ['parent.kabir@example.com', 'FR mock 1', 'Failed']], ['Resend', 'Resent']), F('Create assignment', ['Title|text', 'Batch|select|A2,A3,U1', 'Due date|date', 'Instructions|area'], 'Create in LMS')],
+        'Professional Exam Tracker (ACCA / CPA / EA)': [T('Exam readiness · AA · Mar 2027', ['Student', 'Booked', 'Mock avg', 'Readiness'], [[ST[0], 'Booked', '62', 'Not ready'], [ST[1], 'Booked', '81', 'Ready'], [ST[3], 'Booked', '70', 'Not ready']], ['Mark ready', 'Ready']), T('Results and attempts', ['Student', 'Paper', 'Attempt', 'Result'], [[ST[0], 'FR', '1', 'Passed'], [ST[2], 'FR', '1', 'Failed']])],
+        'Skill Labs & Tool Certifications': [T('Lab schedule', ['Lab', 'Batch', 'When'], [['Advanced Excel', 'A2', 'Wed 10:45'], ['Power BI', 'A2', 'Tue 13:30']]), T('Practicals to evaluate', ['Student', 'Practical', 'Submitted'], [[ST[0], 'Pivot tables', '8 Dec'], [ST[1], 'Pivot tables', '8 Dec']], ['Enter score', 'Scored'])],
+        'Applications & Requests': [T('Leave / on-duty (first level)', ['Student', 'Type', 'Dates', 'Reason'], [[ST[4], 'Leave', '15–16 Dec', 'Family function'], [ST[1], 'On-duty', '9 Jan', 'Finthon']], ['Approve', 'Approved · sent to HOI']), T('Requests from my batches', ['Student', 'Request', 'Stage', 'Status'], [[ST[0], 'Leave 4 Dec', 'Final', 'Approved'], [ST[6], 'Batch change', 'HOI', 'Pending']])],
+        'Faculty Feedback': [K('Trimester II summary', [['Overall', '4.4 / 5', '58 responses'], ['Clarity', '4.6', ''], ['Doubt solving', '4.1', '']]), L('Session feedback (week 49)', [['"Leases example was very clear"', 'Batch A2', 'Positive'], ['"Need more practice questions"', 'Batch A3', 'Suggestion']])],
+        'Mentoring & Parent Connect': [T('My mentees', ['Student', 'Batch', 'Last session', 'Flag'], [[ST[0], 'A2', '6 Dec', 'OK'], [ST[2], 'A2', '29 Nov', 'At risk']], ['Log session', 'Logged']), F('Session notes', ['Mentee|select|Aarav Shah,Kabir Mehta', 'Agenda|text', 'Notes and actions|area'], 'Save notes'), T('Parent connect log', ['Parent of', 'Mode', 'Date', 'Summary'], [[ST[2], 'Call', '1 Dec', 'Discussed attendance'], [ST[0], 'Email', '30 Nov', 'Progress shared']])],
+        'Support & Escalation Matrix': [LAD(), T('Tickets assigned to me (Level 1)', ['Ticket', 'Student', 'Subject', 'Time left', 'Status'], [['T-1042', ST[0], 'FR mock score not updated', '6 h', 'Under Process'], ['T-1045', ST[3], 'IFRS 16 notes missing', '20 h', 'Inbox'], ['T-1047', ST[2], 'Attendance 2 Dec', '2 h', 'Inbox']], ['Reply', 'Replied']), F('Escalate to HOI', ['Ticket|select|T-1042,T-1045,T-1047', 'Case notes|area|What was tried and why it needs HOI'], 'Escalate'), T('Escalations I raised', ['Ticket', 'Level', 'Status'], [['T-1019', 'L2 · HOI', 'Need to Clarify']])],
+        'Notices & Events': [F('Post a notice to my batch', ['Batch|select|A2,A3,U1,All my batches', 'Title|text', 'Message|area', 'Send as|select|Email + app,App only,Email + WhatsApp + app'], 'Post notice'), L('Institute notices', [['Trimester II marks due 25 Feb', 'From HOI', 'General'], ['FR mock exam 2 on 12 Dec', 'Exam notice', 'Exam']])],
+        'Faculty SOP': [ACK(), T('SOP checklist', ['When', 'What to do'], [['Before class', 'Check timetable; upload session plan and material at least 1 day ahead'], ['During class', 'Start on time; mark attendance before the class ends'], ['After class', 'Mark topic completed; upload recording the same day'], ['Tests', 'Schedule every practice, mock and trimester exam in the LMS only'], ['Results', 'Evaluate within 3 working days, add remarks, send to student and parent'], ['Weekly', 'Review shortage and at-risk lists; speak to the students'], ['Queries', 'Reply to messages and tickets within 1 working day'], ['Escalation', 'Move unresolved cases up the escalation matrix'], ['Trimester end', 'Submit internal marks, syllabus coverage and mentoring notes']]), P('My compliance this month', [['Attendance marked on time', 96], ['Results sent within 3 days', 80], ['Queries answered in 1 day', 92]])]
+      },
+      hoi: {
+        'Dashboard (Home)': [K('Institute today', [['Attendance', '89%', 'All programmes'], ['Classes not marked', '5', 'of 38 held'], ['At-risk students', '12', 'Attendance or mocks'], ['Tickets past limit', '3', 'Need action'], ['Results to release', '2', 'Trimester exams'], ['SOP not accepted', '4', 'faculty']]), T('Attendance by programme and batch', ['Programme', 'Batch', 'Students', 'Attendance', 'Status'], [['AEIAP', 'A2', '32', '91%', 'OK'], ['AEIAP', 'A3', '29', '86%', 'Low'], ['AEUAP', 'U1', '24', '92%', 'OK'], ['AEUTP', 'T1', '18', '88%', 'Low']]), T('At-risk students', ['Student', 'Batch', 'Reason', 'Mentor'], [[ST[2], 'A2', 'Attendance 84%, mock 48', 'Prof. Neha Iyer'], [ST[6], 'A3', 'Attendance 86%', 'Mr. Arjun Das']], ['Notify mentor', 'Notified']), T('Tickets past time limit', ['Ticket', 'Subject', 'Owner', 'Over by', 'Status'], [['T-1003', 'Refund delay', 'Accounts', '2 days', 'Breached'], ['T-1011', 'Batch clash', 'HOI', '4 h', 'Breached']], ['Reassign', 'Reassigned'])],
+        'Enrolment & Onboarding': [T('Enrolments to verify', ['Student', 'Programme', 'Documents', 'Status'], [['Meera Pillai', 'AEUAP', '5 / 5', 'Pending'], ['Nikhil Rao', 'AEIAP', '4 / 5', 'Pending'], ['Tanya Bose', 'AEUTP', '5 / 5', 'Pending']], ['Verify and approve', 'Approved']), F('Publish orientation', ['Programme|select|AEIAP,AEUAP,AEUTP,All', 'Date|date', 'Time|time', 'Venue / link|text', 'Agenda|area'], 'Publish')],
+        'Programme Structure & Batches': [T('Batches', ['Batch', 'Programme', 'Trimester / block', 'Students', 'Faculty'], [['A2', 'AEIAP', 'II', '32', '3 allocated'], ['A3', 'AEIAP', 'II', '29', '3 allocated'], ['U1', 'AEUAP', 'I', '24', '2 allocated'], ['T1', 'AEUTP', 'Block 2', '18', '1 of 2']], ['Edit', 'Saved']), F('Create batch', ['Programme|select|AEIAP,AEUAP,AEUTP', 'Batch name|text', 'Trimester / block|select|I,II,III,IV,Block 1,Block 2,Block 3', 'Start date|date'], 'Create batch'), T('Faculty allocation', ['Paper / section', 'Batch', 'Faculty'], [['FR', 'A2, A3', 'Prof. Neha Iyer'], ['AA', 'A2, A3', 'Mr. Arjun Das'], ['Business Taxation', 'T1', 'Not allocated']], ['Allocate', 'Allocated']), T('Student directory', ['Student', 'Batch', 'Attendance', 'Fees', 'Requests'], [[ST[0], 'A2', '91%', 'Due', '1 open'], [ST[1], 'A2', '97%', 'Paid', '—'], [ST[2], 'A2', '84%', 'Overdue', '—']], ['Full profile', 'Opened'])],
+        'Academic Calendar': [F('Add to calendar', ['Type|select|Class,Assessment,Holiday,Trimester date,Professional exam window,Industry visit,Finthon / event', 'Title|text', 'Date|date', 'Owner (updates this entry)|text'], 'Add'), CAL],
+        'Courses & Course Material': [P('Syllabus coverage by faculty', [['Prof. Neha Iyer · FR', 64], ['Mr. Arjun Das · AA', 50], ['Ms. Priya Sen · FM', 30]]), T('Session plans and material', ['Faculty', 'Paper', 'Session plan', 'Material'], [['Prof. Neha Iyer', 'FR', 'Published', 'Published'], ['Ms. Priya Sen', 'FM', 'Published', 'Draft']], ['Review', 'Reviewed'])],
+        'Timetable & Classes': [T('Requests to approve', ['Faculty', 'Request', 'Batch', 'Date'], [['Prof. Neha Iyer', 'Substitute faculty', 'A2', '24 Dec'], ['Mr. Arjun Das', 'Reschedule to 14:00', 'A2', 'Thu'], ['Ms. Priya Sen', 'Extra class', 'A3', 'Sat']], ['Approve', 'Approved']), TT, F('Allocate substitute or room', ['Class|select|FR · A2 · 24 Dec,AA · A2 · Thu', 'Substitute faculty|select|Mr. Arjun Das,Ms. Priya Sen', 'Room / LMS link|text'], 'Allocate')],
+        'Attendance': [T('Batch-wise attendance', ['Batch', 'FR', 'AA', 'FM', 'Skill lab'], [['A2', '94%', '88%', '90%', '82%'], ['A3', '89%', '85%', '87%', '80%']]), T('Classes not marked', ['Class', 'Faculty', 'Date', 'Status'], [['FR · A3', 'Prof. Neha Iyer', 'Today 11:45', 'Not marked'], ['FM · A2', 'Ms. Priya Sen', 'Yesterday', 'Not marked']], ['Mark on behalf', 'Marked']), T('Correction requests', ['Class', 'Student', 'Change', 'Requested by'], [['FR · 2 Dec', ST[4], 'Absent → Present', 'Prof. Neha Iyer']], ['Approve', 'Approved'])],
+        'LMS, Exams & Results': [T('Exam schedule approval', ['Exam', 'Batches', 'Date', 'Status'], [['Trimester II exam – FR', 'A2, A3', '15 Feb', 'Pending'], ['Trimester II exam – AA', 'A2, A3', '17 Feb', 'Pending']], ['Approve', 'Approved']), T('Compare results · FR mock 1', ['Batch', 'Faculty', 'Average', 'Pass %'], [['A2', 'Prof. Neha Iyer', '64', '72%'], ['A3', 'Prof. Neha Iyer', '58', '61%']]), T('Results to release', ['Exam', 'Batches', 'Evaluated', 'Status'], [['Trimester I exam', 'All', '100%', 'Pending'], ['FR mock 1', 'A2, A3', '100%', 'Released']], ['Release + email', 'Released']), K('Email log', [['Delivered', '412', 'This week'], ['Failed', '6', 'Resend from log'], ['Admit cards', 'Ready', 'Release 1 Feb']])],
+        'Professional Exam Tracker (ACCA / CPA / EA)': [T('Pass rates', ['Paper / section', 'Sitting', 'Sat', 'Pass rate'], [['ACCA FR', 'Sep 2026', '41', '68%'], ['ACCA AA', 'Sep 2026', '22', '59%'], ['CPA FAR', 'Q3 2026', '12', '50%'], ['EA Part 1', '2026 window', '9', '78%']]), T('Due to book or re-sit', ['Student', 'Paper', 'Reason'], [[ST[2], 'FR', 'Re-sit'], [ST[5], 'AA', 'Not booked']], ['Send reminder', 'Reminded'])],
+        'Skill Labs & Tool Certifications': [P('Certification progress by batch', [['A2 · Advanced Excel', 88], ['A2 · Power BI', 35], ['A3 · Advanced Excel', 74], ['T1 · CCH Tax Software', 50]])],
+        'British Council English for Work': [P('Progress by batch', [['BC-3 (A2)', 50], ['BC-4 (A3)', 44], ['BC-5 (U1)', 22]])],
+        'AIMA PGCM (1-Year, AICTE Approved)': [T('AIMA PGCM by batch', ['Batch', 'Registered', 'Exams taken', 'Pass %'], [['A2', '32 / 32', '1', '94%'], ['A3', '27 / 29', '1', '89%']])],
+        'Fees & Finance': [K('Collection', [['Collected', '₹ [AMOUNT]', 'This year'], ['Dues', '₹ [AMOUNT]', '27 students'], ['Refunds pending', '2', '']]), T('Dues by batch', ['Batch', 'Students due', 'Amount', 'Status'], [['A2', '9', '₹ [AMOUNT]', 'Due'], ['A3', '11', '₹ [AMOUNT]', 'Overdue']], ['Send reminders', 'Reminded']), T('Scholarship, discount and refund', ['Student', 'Request', 'Amount', 'Reason'], [[ST[1], 'Scholarship', '10%', 'Merit – ACCA prize'], [ST[7], 'Refund', '₹ [AMOUNT]', 'Withdrawal']], ['Approve', 'Approved'])],
+        'Documents & Certificates': [T('Certificate requests', ['Student', 'Certificate', 'Purpose', 'Status'], [[ST[0], 'Fee certificate', 'Bank loan', 'Pending'], [ST[3], 'Bonafide', 'Visa', 'Pending']], ['Approve', 'Approved']), F('Upload handbook or policy', ['Document|text', 'Version|text|v1', 'Needs student declaration|select|Yes,No', 'File|file'], 'Upload'), T('Completion certificates', ['Student', 'Programme', 'Status'], [['Batch 2025 · A1 (28)', 'AEIAP', 'Pending']], ['Issue', 'Issued'])],
+        'Applications & Requests': [T('Waiting for final approval', ['Student', 'Request', 'Level 1', 'Details'], [[ST[4], 'Leave 15–16 Dec', 'Approved by faculty', 'Family function'], [ST[6], 'Batch change A3 → A2', '—', 'Timing clash'], [ST[7], 'Withdrawal', '—', 'Personal reasons']], ['Approve', 'Approved']), K('Exit survey', [['Responses', '21', 'Batch 2025'], ['Average', '4.3 / 5', '']])],
+        'Faculty Feedback': [T('Feedback by faculty', ['Faculty', 'Batch', 'Responses', 'Rating'], [['Prof. Neha Iyer', 'A2, A3', '58', '4.4'], ['Mr. Arjun Das', 'A2, A3', '51', '4.0'], ['Ms. Priya Sen', 'A2', '30', '3.6']], ['Open detail', 'Opened'])],
+        'Mentoring & Parent Connect': [T('Mentor allocation', ['Mentor', 'Batch', 'Mentees'], [['Prof. Neha Iyer', 'A2', '16'], ['Mr. Arjun Das', 'A2', '16'], ['Unallocated', 'A3', '29']], ['Allocate', 'Allocated']), T('Parent communication log', ['Parent of', 'By', 'Mode', 'Date'], [[ST[2], 'Prof. Neha Iyer', 'Call', '1 Dec'], [ST[0], 'System', 'Result email', '30 Nov']])],
+        'Support & Escalation Matrix': [LAD(), K('Tickets', [['Open', '23', 'All levels'], ['At HOI (L2)', '5', ''], ['Past time limit', '3', ''], ['Avg closure', '1.6 days', 'This month']]), T('All tickets', ['Ticket', 'Subject', 'Level · Owner', 'Age', 'Status'], [['T-1003', 'Refund delay', 'Side · Accounts', '7 days', 'Breached'], ['T-1019', 'Batch timing clash', 'L2 · HOI', '2 days', 'Need to Clarify'], ['T-1042', 'FR mock score', 'L1 · Prof. Neha Iyer', '18 h', 'Under Process']], ['Reassign', 'Reassigned']), T('Escalation matrix settings', ['Level', 'Owner', 'Handles', 'Time limit'], [['Level 1', 'Faculty', 'Doubts, attendance, results, material', '1 working day'], ['Level 2', 'HOI', 'Absence, mocks, batch, discipline, disputes', '3 working days'], ['Level 3', 'Management / Founder', 'Withdrawal, refund, policy', '5 working days']], ['Edit', 'Saved'])],
+        'Notices & Events': [F('Publish', ['Type|select|General notice,Exam notice,Event', 'Audience|select|All,AEIAP,AEUAP,AEUTP,One batch,Faculty,Parents', 'Title|text', 'Message|area', 'Channels|select|Email + WhatsApp + app,Email + app,App only'], 'Publish'), L('Recently published', [['FR mock exam 2 on 12 Dec', 'AEIAP · 9 Dec', 'Exam'], ['Industry visit 18 Dec', 'All · 6 Dec', 'Event']])],
+        'Achievements & Student Life': [T('Achievements to approve', ['Student', 'Achievement', 'Date'], [[ST[1], 'ACCA FR prize, India', 'Sep 2026'], [ST[3], 'Inter-college quiz winner', 'Nov 2026']], ['Approve for showcase', 'Approved'])],
+        'Faculty SOP': [F('Publish SOP', ['Version|text|v2.1', 'What changed|area', 'File|file'], 'Publish SOP'), T('Acceptance and compliance', ['Faculty', 'Read and accepted', 'Attendance on time', 'Results on time', 'Queries on time'], [['Prof. Neha Iyer', 'Pending', '96%', '80%', '92%'], ['Mr. Arjun Das', 'Accepted', '88%', '95%', '85%'], ['Ms. Priya Sen', 'Accepted', '79%', '70%', '90%']], ['Send reminder', 'Reminded'])],
+        'Faculty Management': [T('Faculty directory and workload', ['Faculty', 'Papers', 'Batches', 'Hours / week'], [['Prof. Neha Iyer', 'FR, FAR', 'A2, A3, U1', '18'], ['Mr. Arjun Das', 'AA', 'A2, A3', '12'], ['Ms. Priya Sen', 'FM', 'A2', '8']]), T('Faculty leave', ['Faculty', 'Dates', 'Type'], [['Prof. Neha Iyer', '24 Dec', 'Casual']], ['Approve', 'Approved'])],
+        'Users & Access': [F('Create login', ['Name|text', 'Email|email', 'Role|select|Faculty,Coordinator,Accounts,Tech Support,Staff'], 'Create login'), T('Role-wise access', ['Area', 'Student', 'Faculty', 'HOI', 'Accounts'], [['Bank details', 'Own only', 'No', 'View', 'View'], ['Attendance', 'View own', 'Mark', 'Edit + approve', 'No'], ['Fees', 'Own', 'No', 'View + approve', 'Edit']]), T('Activity log', ['When', 'User', 'Action'], [['10:42', 'Prof. Neha Iyer', 'Sent FR mock 1 results'], ['10:15', 'Accounts', 'Updated refund T-1003'], ['09:58', 'Dr. R. Menon', 'Approved leave for Rohan Gupta']])]
+      }
+    };
+    const SUB = {
+      student: ['Dashboard (Home)', 'My Profile & Account', 'Enrolment & Onboarding', 'Programme Structure & Batches', 'Academic Calendar', 'Courses & Course Material', 'Timetable & Classes', 'Attendance', 'LMS, Exams & Results', 'Professional Exam Tracker (ACCA / CPA / EA)', 'Skill Labs & Tool Certifications', 'British Council English for Work', 'AIMA PGCM (1-Year, AICTE Approved)', 'Fees & Finance', 'Documents & Certificates', 'Applications & Requests', 'Faculty Feedback', 'Mentoring & Parent Connect', 'Support & Escalation Matrix', 'Notices & Events', 'Achievements & Student Life'],
+      faculty: ['Dashboard (Home)', 'My Profile & Account', 'Programme Structure & Batches', 'Academic Calendar', 'Courses & Course Material', 'Timetable & Classes', 'Attendance', 'LMS, Exams & Results', 'Professional Exam Tracker (ACCA / CPA / EA)', 'Skill Labs & Tool Certifications', 'Applications & Requests', 'Faculty Feedback', 'Mentoring & Parent Connect', 'Support & Escalation Matrix', 'Notices & Events', 'Faculty SOP'],
+      hoi: ['Dashboard (Home)', 'Enrolment & Onboarding', 'Programme Structure & Batches', 'Academic Calendar', 'Courses & Course Material', 'Timetable & Classes', 'Attendance', 'LMS, Exams & Results', 'Professional Exam Tracker (ACCA / CPA / EA)', 'Skill Labs & Tool Certifications', 'British Council English for Work', 'AIMA PGCM (1-Year, AICTE Approved)', 'Fees & Finance', 'Documents & Certificates', 'Applications & Requests', 'Faculty Feedback', 'Mentoring & Parent Connect', 'Support & Escalation Matrix', 'Notices & Events', 'Achievements & Student Life', 'Faculty SOP', 'Faculty Management', 'Users & Access']
+    };
+    const TONE = {
+      good: ['Verified', 'Approved', 'Paid', 'Present', 'Closed', 'Delivered', 'Sent', 'Ready', 'Passed', 'Done', 'Completed', 'Signed', 'Published', 'Active', 'Accepted', 'Issued', 'Registered', 'Booked', 'OK', 'Attended', 'Marked', 'Submitted', 'Evaluated', 'Released', 'Available', 'None', 'Approved leave'],
+      warn: ['Pending', 'Due', 'Under Process', 'Inbox', 'Need to Clarify', 'Draft', 'Not ready', 'Upcoming', 'Low', 'Scheduled', 'In progress', 'Not booked', 'New', 'Changed', 'Info', 'Event', 'Exam', 'Suggestion', 'Featured', 'Mentor', 'General', 'Download', 'Past'],
+      bad: ['Overdue', 'Failed', 'Shortage', 'At risk', 'Breached', 'Not marked', 'Absent', 'Rejected', 'Cancelled', 'Not allocated', 'Unallocated', 'Re-sit']
+    };
+    const tone = (v) => TONE.good.includes(v) ? ['#E3F4E8', '#1D6B36'] : TONE.bad.includes(v) ? ['#FBE4E4', '#9B1C1C'] : TONE.warn.includes(v) ? ['#FFF1D6', '#7A4D00'] : null;
+    
+
+/* ---------- Calendar ---------- */
+const TODAY = '2026-12-10';
+const CAL_TYPES = { assessment: ['Assessment', '#6B3A99', '#F1EAF8'], holiday: ['Holiday', '#A3211F', '#FDE7E7'], event: ['Event', '#1F5FBF', '#E6EEFB'], trimester: ['Trimester', '#18703A', '#E5F5EA'], prof: ['Professional exam', '#8A5A00', '#FFF3DB'], deadline: ['Deadline', '#4A4752', '#EFEDF2'] };
+const CAL_EVENTS = [
+  ['2026-08-01', 'Trimester I starts', 'trimester'], ['2026-08-05', 'Orientation day 1', 'event'], ['2026-08-06', 'Orientation day 2', 'event'], ['2026-08-15', 'Independence Day', 'holiday'],
+  ['2026-09-01', 'ACCA September sitting', 'prof', '2026-09-05'], ['2026-09-21', 'FR mock 1', 'assessment'], ['2026-10-02', 'Gandhi Jayanti', 'holiday'], ['2026-10-20', 'Dussehra', 'holiday'],
+  ['2026-11-08', 'Diwali', 'holiday'], ['2026-11-10', 'AIMA exam: Managerial Economics', 'assessment'], ['2026-11-16', 'Trimester I exams', 'assessment', '2026-11-20'], ['2026-11-28', 'Guest session: IFRS updates', 'event'], ['2026-11-30', 'Trimester I ends', 'trimester'],
+  ['2026-12-01', 'Trimester II starts', 'trimester'], ['2026-12-10', 'FR topic test: IFRS 16', 'assessment'], ['2026-12-12', 'FR mock exam 2', 'assessment'], ['2026-12-13', 'FR revision class', 'event'], ['2026-12-15', 'Fee instalment 3 due', 'deadline'], ['2026-12-18', 'Industry visit: Big 4 office', 'event'], ['2026-12-20', 'Finthon registration closes', 'deadline'], ['2026-12-25', 'Christmas', 'holiday'], ['2026-12-31', 'New Year\'s Eve', 'holiday'],
+  ['2027-01-09', 'Finthon 2027', 'event'], ['2027-01-10', 'AIMA exam: Principles of Management', 'assessment'], ['2027-01-12', 'AIMA exam: Business Communication', 'assessment'], ['2027-01-26', 'Republic Day', 'holiday'],
+  ['2027-02-01', 'Admit cards released', 'deadline'], ['2027-02-15', 'Trimester II exam: FR', 'assessment'], ['2027-02-15', 'Fee instalment 4 due', 'deadline'], ['2027-02-17', 'Trimester II exam: AA', 'assessment'], ['2027-02-20', 'Trimester II ends', 'trimester'],
+  ['2027-03-01', 'Trimester III starts', 'trimester'], ['2027-03-02', 'ACCA March sitting', 'prof', '2027-03-06'], ['2027-03-22', 'Holi', 'holiday'], ['2027-04-15', 'Industry visit: MNC finance centre', 'event'], ['2027-05-20', 'Trimester III exams', 'assessment', '2027-05-24'], ['2027-05-31', 'Trimester III ends', 'trimester'],
+  ['2027-06-01', 'Trimester IV starts', 'trimester'], ['2027-06-07', 'ACCA June sitting', 'prof', '2027-06-11'], ['2027-07-15', 'Placement week', 'event', '2027-07-19']
+];
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const pad = (n) => String(n).padStart(2, '0');
+const ymd = (y, m, d) => y + '-' + pad(m + 1) + '-' + pad(d);
+const fmtDate = (s) => { const [y, m, d] = s.split('-').map(Number); return d + ' ' + MONTHS[m - 1].slice(0, 3) + ' ' + y; };
+function eventsOn(date) { return CAL_EVENTS.filter(([s, , , e]) => date >= s && date <= (e || s)); }
+function calPill(t, label) { const c = CAL_TYPES[t]; return '<span class="cal-pill" style="background:' + c[2] + ';color:' + c[1] + ';border-left-color:' + c[1] + '">' + esc(label) + '</span>'; }
+function calendarHTML() {
+  const y = S.calY, m = S.calM;
+  const title = S.calView === 'year' ? 'Academic year 2026–27' : MONTHS[m] + ' ' + y;
+  const views = [['month', 'Month'], ['year', 'Year'], ['list', 'List']];
+  let html = '<section class="card full"><div class="cal-bar"><div class="cal-nav">' +
+    (S.calView === 'month' ? '<button class="icon-btn sq" data-a="calnav" data-d="-1" aria-label="Previous month"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button class="icon-btn sq" data-a="calnav" data-d="1" aria-label="Next month"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>' : '') +
+    '<h3>' + title + '</h3><button class="btn sm" data-a="caltoday">Today</button></div>' +
+    '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">' + (S.role === 'hoi' ? '<button class="btn sm primary" data-a="toast" data-m="Add event form opens here">+ Add event</button>' : '') +
+    '<div class="seg2" role="tablist">' + views.map(([v, l]) => '<button class="' + (S.calView === v ? 'on' : '') + '" data-a="calv" data-v="' + v + '">' + l + '</button>').join('') + '</div></div></div>' +
+    '<div class="cal-legend">' + Object.values(CAL_TYPES).map(([l, c]) => '<span><i style="background:' + c + '"></i>' + l + '</span>').join('') + '</div>';
+  if (S.calView === 'month') {
+    const first = new Date(y, m, 1), days = new Date(y, m + 1, 0).getDate(), lead = (first.getDay() + 6) % 7;
+    const prevDays = new Date(y, m, 0).getDate();
+    let cells = '';
+    const total = Math.ceil((lead + days) / 7) * 7;
+    for (let i = 0; i < total; i++) {
+      let d, mm = m, yy = y, out = false;
+      if (i < lead) { d = prevDays - lead + i + 1; mm = m - 1; out = true; } else if (i >= lead + days) { d = i - lead - days + 1; mm = m + 1; out = true; } else d = i - lead + 1;
+      const dt = new Date(yy, mm, d), key = ymd(dt.getFullYear(), dt.getMonth(), dt.getDate());
+      const ev = eventsOn(key), wk = i % 7 >= 5;
+      cells += '<button class="cal-cell' + (out ? ' out' : '') + (wk ? ' wk' : '') + (key === S.calDay ? ' sel' : '') + '" data-a="calday" data-k="' + key + '" aria-label="' + fmtDate(key) + ', ' + ev.length + ' events"><span class="cal-d' + (key === TODAY ? ' today' : '') + '">' + dt.getDate() + '</span>' +
+        ev.slice(0, 2).map(([, l, t]) => calPill(t, l)).join('') + (ev.length > 2 ? '<span class="cal-more">+' + (ev.length - 2) + ' more</span>' : '') + '</button>';
+    }
+    const sel = eventsOn(S.calDay);
+    html += '<div class="cal-wrap"><div><div class="cal-grid cal-head">' + ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d) => '<span>' + d + '</span>').join('') + '</div><div class="cal-grid">' + cells + '</div></div>' +
+      '<aside class="cal-side"><div class="cal-side-h"><small>' + (S.calDay === TODAY ? 'Today' : 'Selected day') + '</small><b>' + fmtDate(S.calDay) + '</b></div>' +
+      (sel.length ? sel.map(([s, l, t, e]) => '<div class="cal-ev" style="border-left-color:' + CAL_TYPES[t][1] + '"><b>' + esc(l) + '</b><span>' + CAL_TYPES[t][0] + (e ? ' · ' + fmtDate(s) + ' – ' + fmtDate(e) : '') + '</span></div>').join('') : '<div class="muted" style="font-size:13px;padding:8px 0">Nothing scheduled.</div>') +
+      '<div class="cal-side-h" style="margin-top:18px"><small>Coming up</small></div>' +
+      CAL_EVENTS.filter(([s, , , e]) => (e || s) >= TODAY).slice(0, 5).map(([s, l, t]) => '<button class="cal-up" data-a="calgo" data-k="' + s + '"><span class="cal-date"><b>' + Number(s.slice(8)) + '</b>' + MONTHS[+s.slice(5, 7) - 1].slice(0, 3) + '</span><span><b>' + esc(l) + '</b><span style="color:' + CAL_TYPES[t][1] + '">' + CAL_TYPES[t][0] + '</span></span></button>').join('') +
+      '</aside></div>';
+  } else if (S.calView === 'year') {
+    html += '<div class="year-grid">';
+    for (let k = 0; k < 12; k++) {
+      const mm = (7 + k) % 12, yy = k < 5 ? 2026 : 2027;
+      const first = new Date(yy, mm, 1), days = new Date(yy, mm + 1, 0).getDate(), lead = (first.getDay() + 6) % 7;
+      let cells = '';
+      for (let i = 0; i < lead; i++) cells += '<span></span>';
+      for (let d = 1; d <= days; d++) {
+        const key = ymd(yy, mm, d), ev = eventsOn(key);
+        const c = ev.length ? CAL_TYPES[ev[0][2]] : null;
+        cells += '<span class="yd' + (key === TODAY ? ' today' : '') + '"' + (c ? ' style="background:' + c[2] + ';color:' + c[1] + ';font-weight:700" title="' + esc(ev.map((x) => x[1]).join(', ')) + '"' : '') + '>' + d + '</span>';
+      }
+      const count = CAL_EVENTS.filter(([s]) => s.slice(0, 7) === yy + '-' + pad(mm + 1)).length;
+      html += '<button class="year-m" data-a="calmon" data-y="' + yy + '" data-m="' + mm + '"><div class="year-mh"><b>' + MONTHS[mm] + ' ' + yy + '</b><span>' + count + ' items</span></div><div class="mini">' + ['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((d) => '<span class="mh">' + d + '</span>').join('') + cells + '</div></button>';
+    }
+    html += '</div>';
+  } else {
+    let last = '';
+    html += '<div class="card-b"><div class="tbl-wrap"><table><thead><tr><th>Date</th><th>Event</th><th>Type</th><th>Status</th></tr></thead><tbody>' +
+      CAL_EVENTS.map(([s, l, t, e]) => {
+        const mon = MONTHS[+s.slice(5, 7) - 1] + ' ' + s.slice(0, 4);
+        const head = mon !== last ? '<tr><td colspan="4" class="list-month">' + mon + '</td></tr>' : '';
+        last = mon;
+        const status = (e || s) < TODAY ? '<span class="chip good">Done</span>' : s <= TODAY ? '<span class="chip warn">Today</span>' : '<span class="chip neutral">Upcoming</span>';
+        return head + '<tr><td><b style="font-weight:600">' + fmtDate(s) + (e ? ' – ' + fmtDate(e) : '') + '</b></td><td>' + esc(l) + '</td><td>' + calPill(t, CAL_TYPES[t][0]) + '</td><td>' + status + '</td></tr>';
+      }).join('') + '</tbody></table></div></div>';
+  }
+  return html + '</section>';
+}
+['student', 'faculty', 'hoi'].forEach((r) => {
+  const arr = SCR[r]['Academic Calendar'];
+  const i = arr.findIndex((p) => p.t === 'T' && p.title === 'Upcoming dates');
+  arr.splice(i, 1);
+  const at = arr.filter((p) => p.t === 'K').length;
+  arr.splice(at, 0, { t: 'C', title: 'Calendar' });
+});
+
+/* ---------- Extra data for this file ---------- */
+const STAGES = ['Enrolment & onboarding', 'Batch, calendar & timetable', 'Classes & attendance', 'LMS exams & results', 'Requests & support', 'Professional exam & partner programmes', 'Feedback & completion'];
+const JOURNEY = {
+  Student: [['Fills profile and enrolment form', 'Uploads documents', 'Attends orientation'], ['Views programme structure', 'Views calendar and timetable', 'Views session plan and material'], ['Attends classes', 'Views paper-wise attendance', 'Gets shortage alert'], ['Takes all exams in the LMS', 'Gets result by email', 'Requests re-evaluation or re-sit'], ['Applies for leave, batch change, withdrawal', 'Raises ticket, escalates if unresolved', 'Tracks status and level'], ['Enters ACCA / CPA / EA booking and result', 'Skill labs, British Council, AIMA PGCM', 'Pays fees'], ['Gives faculty feedback', 'Fills exit survey', 'Downloads certificates']],
+  Faculty: [['Not involved'], ['Views allotted batches and papers', 'Uploads session plan and material', 'Requests extra class or substitute'], ['Marks attendance in class', 'Marks topic completed', 'Sends correction request'], ['Previews exam, evaluates', 'Adds remarks', 'Sends result to student and parent'], ['Approves leave (first level)', 'Replies at Level 1', 'Escalates with case notes'], ['Marks exam readiness', 'Evaluates practicals, enters skill scores'], ['Submits internal marks', 'Views own feedback', 'Follows and accepts SOP']],
+  HOI: [['Verifies documents', 'Approves enrolment', 'Publishes orientation'], ['Creates batches, allocates students', 'Allocates faculty', 'Publishes calendar and timetable'], ['Monitors attendance', 'Sees classes not marked', 'Approves corrections'], ['Approves exam schedule', 'Releases results', 'Approves re-evaluation and re-sit'], ['Gives final approval', 'Resolves at Level 2, reassigns', 'Sets matrix and time limits'], ['Tracks bookings and pass rates', 'Monitors partner programme progress', 'Approves scholarship and refund'], ['Reviews feedback for every faculty', 'Tracks SOP compliance', 'Issues completion certificate']],
+  Parent: [['Contact details recorded'], ['No action'], ['Gets shortage alert'], ['Gets result by email'], ['Parent connect with mentor'], ['No action'], ['Progress shared']]
+};
+const PROCESSES = [
+  ['Leave / on-duty', [['Student', 'Applies with dates and reason'], ['Faculty', 'Approves at first level'], ['HOI', 'Gives final approval'], ['System', 'Updates attendance, notifies student']]],
+  ['LMS results', [['Student', 'Takes exam in the LMS'], ['Faculty', 'Evaluates and adds remarks'], ['HOI', 'Releases trimester results'], ['System', 'Emails student and parent, keeps a log']]],
+  ['Attendance correction', [['Faculty', 'Marks attendance in class'], ['Faculty', 'Edits inside the window, or requests a correction'], ['HOI', 'Approves the correction'], ['System', 'Shortage alert to student, parent, mentor']]],
+  ['Enrolment', [['Student', 'Fills form, uploads documents, signs declarations'], ['HOI', 'Verifies documents, approves enrolment'], ['HOI', 'Allocates batch and publishes orientation'], ['System', 'Generates student ID card']]]
+];
+const GROUPS = [
+  ['Overview', ['Dashboard (Home)', 'My Profile & Account', 'Notices & Events']],
+  ['Academics', ['Enrolment & Onboarding', 'Programme Structure & Batches', 'Academic Calendar', 'Courses & Course Material', 'Timetable & Classes', 'Attendance']],
+  ['Exams & progress', ['LMS, Exams & Results', 'Professional Exam Tracker (ACCA / CPA / EA)', 'Skill Labs & Tool Certifications', 'British Council English for Work', 'AIMA PGCM (1-Year, AICTE Approved)']],
+  ['Finance & records', ['Fees & Finance', 'Documents & Certificates', 'Applications & Requests']],
+  ['People & support', ['Support & Escalation Matrix', 'Mentoring & Parent Connect', 'Faculty Feedback', 'Achievements & Student Life', 'Faculty SOP', 'Faculty Management']],
+  ['Administration', ['Users & Access']]
+];
+const SHORT = { 'Dashboard (Home)': 'Dashboard', 'Professional Exam Tracker (ACCA / CPA / EA)': 'Professional Exam Tracker', 'AIMA PGCM (1-Year, AICTE Approved)': 'AIMA PGCM', 'British Council English for Work': 'British Council', 'Skill Labs & Tool Certifications': 'Skill Labs & Certifications', 'Support & Escalation Matrix': 'Support & Escalation' };
+const BADGE = { student: { 'Support & Escalation Matrix': 1, 'Notices & Events': 3 }, faculty: { 'Attendance': 2, 'Support & Escalation Matrix': 3 }, hoi: { 'Applications & Requests': 3, 'Support & Escalation Matrix': 3, 'Enrolment & Onboarding': 3 } };
+const USERS = { student: ['AS', 'Aarav Shah', 'AEIAP · Batch A2', 'aarav.shah@gccschool.in'], faculty: ['NI', 'Prof. Neha Iyer', 'FR · Batches A2, A3', 'neha.iyer@gccschool.in'], hoi: ['RM', 'Dr. R. Menon', 'Head of Institute', 'r.menon@gccschool.in'] };
+/* Demo user directory: the role comes from the account, never from the login page */
+const DEMO_PASSWORD = 'Demo@123';
+const ACCOUNTS = { 'aarav.shah@gccschool.in': 'student', 'gcc-26-0142': 'student', 'neha.iyer@gccschool.in': 'faculty', 'r.menon@gccschool.in': 'hoi' };
+const ROLE_LONG = { student: 'Student', faculty: 'Faculty', hoi: 'Head of Institute' };
+const ROLE_NAME = { student: 'Student', faculty: 'Faculty', hoi: 'HOI' };
+const NOTIFS = {
+  student: [['FR mock exam 2 on 12 Dec', 'Exam notice · 2 h ago', 'clip'], ['Ticket T-1042 is Under Process', 'Prof. Neha Iyer · 5 h ago', 'life'], ['Fee instalment 3 due 15 Dec', 'Accounts · 3 days ago', 'wallet']],
+  faculty: [['2 classes not marked today', 'Attendance · now', 'check'], ['T-1047 near time limit (2 h)', 'Support · 1 h ago', 'life'], ['Substitute request pending', 'HOI · yesterday', 'clock']],
+  hoi: [['3 tickets past time limit', 'Escalation · now', 'life'], ['3 enrolments to verify', 'Onboarding · 2 h ago', 'user'], ['Trimester I results ready to release', 'Exams · today', 'award']]
+};
+
+/* ---------- Icons ---------- */
+const IC = {
+  home: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
+  bell: '<path d="M6 8a6 6 0 1112 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 21h4"/>',
+  clip: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9z"/><path d="M9 12h6M9 16h4"/>',
+  layers: '<path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/>',
+  cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  book: '<path d="M4 4h6a3 3 0 013 3v13a2 2 0 00-2-2H4z"/><path d="M20 4h-6a3 3 0 00-3 3"/><path d="M20 4v14h-7"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  check: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 12l3 3 5-6"/>',
+  monitor: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+  award: '<circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/>',
+  tool: '<path d="M14 7a4 4 0 105 5l-7 7a2 2 0 01-3-3l7-7"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+  cap: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',
+  wallet: '<rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M16 15h2"/>',
+  file: '<path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5"/>',
+  inbox: '<path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 2h6l1-2h5"/>',
+  star: '<path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/>',
+  users: '<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-5 7-5s7 1.5 7 5"/><path d="M16 4.5a3.5 3.5 0 010 7M18 15c2.5.5 4 2 4 5"/>',
+  life: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M5.6 5.6l3.6 3.6M14.8 14.8l3.6 3.6M18.4 5.6l-3.6 3.6M9.2 14.8l-3.6 3.6"/>',
+  trophy: '<path d="M8 4h8v5a4 4 0 01-8 0z"/><path d="M8 6H5a3 3 0 003 4M16 6h3a3 3 0 01-3 4M12 13v4M8 21h8M9 17h6"/>',
+  shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+  brief: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 12h18"/>',
+  key: '<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+  menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+  logout: '<path d="M15 4h4v16h-4"/><path d="M10 8l-4 4 4 4M6 12h10"/>',
+  map: '<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
+  right: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  ok: '<path d="M5 12l5 5 9-10"/>',
+  upload: '<path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v4h16v-4"/>',
+  down: '<path d="M6 9l6 6 6-6"/>',
+  export: '<path d="M12 4v12M7 11l5 5 5-5"/><path d="M4 20h16"/>'
+};
+const MI = { 'Dashboard (Home)': 'home', 'My Profile & Account': 'user', 'Notices & Events': 'bell', 'Enrolment & Onboarding': 'clip', 'Programme Structure & Batches': 'layers', 'Academic Calendar': 'cal', 'Courses & Course Material': 'book', 'Timetable & Classes': 'clock', 'Attendance': 'check', 'LMS, Exams & Results': 'monitor', 'Professional Exam Tracker (ACCA / CPA / EA)': 'award', 'Skill Labs & Tool Certifications': 'tool', 'British Council English for Work': 'globe', 'AIMA PGCM (1-Year, AICTE Approved)': 'cap', 'Fees & Finance': 'wallet', 'Documents & Certificates': 'file', 'Applications & Requests': 'inbox', 'Faculty Feedback': 'star', 'Mentoring & Parent Connect': 'users', 'Support & Escalation Matrix': 'life', 'Achievements & Student Life': 'trophy', 'Faculty SOP': 'shield', 'Faculty Management': 'brief', 'Users & Access': 'key' };
+const ROLE_IC = { Student: 'cap', Faculty: 'book', HOI: 'shield', Parent: 'users', System: 'monitor' };
+const icon = (n) => '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">' + (IC[n] || IC.file) + '</svg>';
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const PEOPLE = /^(Prof\.|Mr\.|Ms\.|Dr\.)|^(Aarav|Diya|Kabir|Ananya|Rohan|Isha|Vikram|Sara|Meera|Nikhil|Tanya)\b/;
+const initials = (n) => n.replace(/^(Prof\.|Mr\.|Ms\.|Dr\.)\s*/, '').split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+const chipCls = (v) => { const t = tone(v); if (!t) return ''; return TONE.good.includes(v) ? 'good' : TONE.bad.includes(v) ? 'bad' : 'warn'; };
+const kpiIcon = (label) => /attend/i.test(label) ? 'check' : /ticket|limit|escal/i.test(label) ? 'life' : /class|today/i.test(label) ? 'clock' : /fee|due|paid|collect|refund|scholar/i.test(label) ? 'wallet' : /result|exam|acca|mock|sitting/i.test(label) ? 'award' : /student|risk|mentee/i.test(label) ? 'users' : /sop/i.test(label) ? 'shield' : /task|pending|eval/i.test(label) ? 'clip' : 'layers';
+
+/* ---------- State ---------- */
+const S = { role: null, mod: 0, tab: 'all', prog: 'All programmes', view: 'module', done: {}, sent: {}, sel: {}, att: {}, acked: false, calView: 'month', calY: 2026, calM: 11, calDay: '2026-12-10', navOpen: false, bell: false, umenu: false, q: '', email: '', err: '', busy: false, showPw: false };
+const set = (patch) => { Object.assign(S, patch); render(); };
+function toast(msg) {
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.innerHTML = icon('ok') + '<span>' + esc(msg) + '</span>';
+  document.getElementById('toasts').appendChild(el);
+  setTimeout(() => el.remove(), 2800);
+}
+
+/* ---------- Panels ---------- */
+function panelHTML(p, id) {
+  const head = (extra) => '<div class="card-h"><div><h3>' + esc(p.title) + '</h3></div>' + (extra || '') + '</div>';
+  if (p.t === 'K') {
+    return '<div class="kpis full" style="grid-column:1/-1">' + p.items.map(([a, b, c]) =>
+      '<div class="kpi"><div class="ki">' + icon(kpiIcon(a)) + '</div><div><div class="kl">' + esc(a) + '</div><div class="kv">' + esc(b) + '</div><div class="kn">' + esc(c) + '</div></div></div>').join('') + '</div>';
+  }
+  if (p.t === 'T') {
+    const wide = p.cols.length + (p.act ? 1 : 0) >= 4;
+    const rows = p.rows.map((r, ri) => {
+      const key = id + '/' + ri;
+      const cells = r.map((v, ci) => {
+        const c = chipCls(v);
+        if (c) return '<td><span class="chip ' + c + '">' + esc(v) + '</span></td>';
+        if (ci === 0 && PEOPLE.test(v)) return '<td><div class="person"><span class="avatar">' + initials(v) + '</span>' + esc(v) + '</div></td>';
+        return '<td>' + (ci === 0 ? '<b style="font-weight:600">' + esc(v) + '</b>' : esc(v)) + '</td>';
+      }).join('');
+      const act = p.act ? '<td class="act">' + (S.done[key] ? '<span class="chip good">' + esc(p.act[1]) + '</span>' : '<button class="btn sm" data-a="done" data-k="' + key + '" data-m="' + esc(p.act[1]) + '">' + esc(p.act[0]) + '</button>') + '</td>' : '';
+      return '<tr>' + cells + act + '</tr>';
+    }).join('');
+    return '<section class="card' + (wide ? ' full' : '') + '">' + head('<button class="btn sm ghost" data-a="toast" data-m="Export started (Excel / PDF)">' + icon('export') + 'Export</button>') +
+      '<div class="card-b"><div class="tbl-wrap"><table><thead><tr>' + p.cols.map((c) => '<th>' + esc(c) + '</th>').join('') + (p.act ? '<th></th>' : '') + '</tr></thead><tbody>' + rows + '</tbody></table></div></div></section>';
+  }
+  if (p.t === 'F') {
+    const fields = p.fields.map((s, fi) => {
+      const [label, type, opt] = s.split('|');
+      const fkey = id + '/' + fi;
+      if (type === 'select') {
+        const opts = opt.split(',');
+        return '<label class="field">' + esc(label) + '<select class="input" data-a="sel" data-k="' + fkey + '">' + opts.map((o, oi) => '<option' + ((S.sel[fkey] || 0) === oi ? ' selected' : '') + ' value="' + oi + '">' + esc(o) + '</option>').join('') + '</select></label>';
+      }
+      if (type === 'area') return '<label class="field wide">' + esc(label) + '<textarea class="input" rows="3" placeholder="' + esc(opt || '') + '"></textarea></label>';
+      if (type === 'file') return '<div class="field">' + esc(label) + '<div class="file">' + icon('upload') + 'Drop file or browse</div></div>';
+      return '<label class="field">' + esc(label) + '<input class="input" type="' + esc(type) + '" placeholder="' + esc(opt || '') + '"></label>';
+    }).join('');
+    const foot = S.sent[id]
+      ? '<div class="success" style="margin-top:16px">' + icon('ok') + 'Submitted. In the real ERP this saves and notifies the next person.</div>'
+      : '<div class="form-foot"><button class="btn">Cancel</button><button class="btn primary" data-a="send" data-k="' + id + '" data-m="' + esc(p.submit) + ' — done">' + esc(p.submit) + '</button></div>';
+    return '<section class="card">' + head() + '<div class="card-b"><div class="form">' + fields + '</div>' + foot + '</div></section>';
+  }
+  if (p.t === 'L') {
+    return '<section class="card">' + head() + '<div class="card-b">' + p.items.map(([a, b, c]) => {
+      const cls = chipCls(c) || 'neutral';
+      return '<div class="list-item"><div class="li">' + icon(/exam|mock/i.test(a + c) ? 'award' : /fee|due/i.test(a + c) ? 'wallet' : /event|visit|finthon/i.test(a + c) ? 'cal' : 'bell') + '</div><div><b>' + esc(a) + '</b><span class="m">' + esc(b) + '</span></div>' + (c ? '<span class="chip ' + cls + '">' + esc(c) + '</span>' : '') + '</div>';
+    }).join('') + '</div></section>';
+  }
+  if (p.t === 'P') {
+    return '<section class="card">' + head() + '<div class="card-b">' + p.items.map(([a, b]) =>
+      '<div class="bar-row"><div class="bl"><span>' + esc(a) + '</span><b>' + b + '%</b></div><div class="bar"><i style="width:' + b + '%;background:' + (b >= 90 ? '#2E9E5B' : b >= 60 ? '#6B3A99' : '#D08A1E') + '"></i></div></div>').join('') + '</div></section>';
+  }
+  if (p.t === 'M') {
+    let n = { P: 0, A: 0, L: 0 };
+    const rows = p.names.map((nm, i) => {
+      const k = id + '/' + i, cur = S.att[k] || 'P'; n[cur]++;
+      return '<div class="att-row"><div class="person"><span class="avatar">' + initials(nm) + '</span>' + esc(nm) + '</div><div class="att-opts">' +
+        [['P', 'Present'], ['A', 'Absent'], ['L', 'Late']].map(([c, l]) => '<button class="' + (cur === c ? c : '') + '" aria-pressed="' + (cur === c) + '" data-a="att" data-k="' + k + '" data-v="' + c + '">' + l + '</button>').join('') + '</div></div>';
+    }).join('');
+    const foot = S.sent[id]
+      ? '<div class="success" style="margin-top:14px">' + icon('ok') + 'Attendance saved. Edits allowed until the window closes; after that, send a correction request to HOI.</div>'
+      : '<div class="form-foot"><button class="btn primary" data-a="send" data-k="' + id + '" data-m="Attendance saved">Save attendance</button></div>';
+    return '<section class="card full">' + head('<button class="btn sm" data-a="allp" data-k="' + id + '" data-n="' + p.names.length + '">Mark all present</button>') +
+      '<div class="card-b"><div class="att-head"><b>FR · Batch A2</b><span class="stat">10:00–11:30 · Room 204</span><span class="stat">Present <b>' + n.P + '</b></span><span class="stat">Absent <b>' + n.A + '</b></span><span class="stat">Late <b>' + n.L + '</b></span></div>' + rows + foot + '</div></section>';
+  }
+  if (p.t === 'C') return calendarHTML();
+  if (p.t === 'LAD') return '<section class="card full">' + head() + '<div class="card-b">' + ladderHTML() + '</div></section>';
+  if (p.t === 'ACK') {
+    return '<section class="card full">' + head() + '<div class="card-b"><p style="margin:0 0 14px;color:var(--ink-2);line-height:1.6">Faculty SOP v2.1, published by HOI. Read the full document, then accept with today\'s date and your digital signature.</p>' +
+      (S.acked ? '<div class="success">' + icon('ok') + 'Read and accepted · 10 Dec 2026 · signed digitally</div>' : '<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn">' + icon('file') + 'Open SOP document</button><button class="btn primary" data-a="ack">Read and accepted</button></div>') + '</div></section>';
+  }
+  return '';
+}
+function ladderHTML() {
+  const L = [['RAISES', 'Student', 'Raises ticket, request or message', 'Any time', 'neutral'], ['LEVEL 1', 'Faculty', 'Class doubts, attendance corrections, result and material queries', '1 working day', 'good'], ['LEVEL 2', 'HOI', 'Repeated absence, low mock scores, batch and timetable issues, discipline, faculty complaints, disputes', '3 working days', 'warn'], ['LEVEL 3', 'Management / Founder', 'Withdrawal, refund and policy exceptions', '5 working days', 'bad']];
+  return '<div class="ladder">' + L.map(([lv, who, what, t, c], i) => (i ? '<div class="arrow">' + icon('right') + '</div>' : '') + '<div class="step"><small>' + lv + '</small><b>' + who + '</b><p>' + what + '</p><span class="chip ' + c + '">' + t + '</span></div>').join('') + '</div>' +
+    '<div class="side-routes"><div><b>Side route:</b> Accounts for fee and refund issues</div><div><b>Side route:</b> Tech Support for LMS / ERP login and access</div><div><b>Rule:</b> a ticket moves up automatically when its time limit is crossed. Status: Inbox → Under Process → Need to Clarify → Closed.</div></div>';
+}
+
+/* ---------- Views ---------- */
+function loginHTML() {
+  return '<div class="login"><div class="login-brand"><div class="logo" style="position:relative;z-index:1"><span class="logo-mark">GCC</span>GCC School ERP</div>' +
+    '<div style="position:relative;z-index:1"><h1>Welcome back.</h1><p>Sign in with your institute account. You will land on the workspace set up for your role.</p></div>' +
+    '<div class="feat"><div>' + icon('check') + 'Attendance, classes and timetable in one place</div><div>' + icon('monitor') + 'LMS exams and results sent to students and parents</div><div>' + icon('life') + 'Tickets with a clear escalation path</div><div>' + icon('award') + 'ACCA, CPA and EA progress tracking</div></div>' +
+    '<div class="login-foot">AEIAP · AEUAP · AEUTP</div></div>' +
+    '<div class="login-side"><form class="login-card" id="loginForm" novalidate><div><h2>Sign in</h2><div class="muted" style="margin-top:6px;font-size:13.5px">Use your institute email or student ID.</div></div>' +
+    (S.err ? '<div class="err" role="alert">' + esc(S.err) + '</div>' : '') +
+    '<label class="field">Email or student ID<input class="input" id="email" name="email" autocomplete="username" placeholder="name@gccschool.in" value="' + esc(S.email) + '" required></label>' +
+    '<label class="field">Password<span class="pw"><input class="input" id="pw" name="pw" type="' + (S.showPw ? 'text' : 'password') + '" autocomplete="current-password" placeholder="Enter your password" required><button type="button" data-a="pwtoggle">' + (S.showPw ? 'Hide' : 'Show') + '</button></span></label>' +
+    '<div class="row-between"><label class="check"><input type="checkbox" checked> Keep me signed in</label><button type="button" class="link-btn" data-a="toast" data-m="A reset link would be sent to your email">Forgot password?</button></div>' +
+    '<button type="submit" class="btn primary block"' + (S.busy ? ' disabled' : '') + '>' + (S.busy ? 'Signing in…' : 'Sign in') + '</button>' +
+    '<details class="demo"><summary>Demo accounts (prototype only)<span>' + icon('down') + '</span></summary><div class="demo-list">' +
+    Object.entries(USERS).map(([r, u]) => '<button type="button" data-a="demo" data-e="' + u[3] + '"><code>' + u[3] + '</code><span class="muted">' + ROLE_LONG[r] + '</span></button>').join('') +
+    '<div class="muted" style="padding:6px 6px 2px">Password for all: <code>' + DEMO_PASSWORD + '</code></div></div></details>' +
+    '<div class="muted" style="font-size:12.5px;text-align:center">Parents do not have a login. They receive emails and alerts. · <button type="button" class="link-btn" data-a="flowGuest">Workflow map</button></div></form></div></div>';
+}
+function sideHTML() {
+  const names = SUB[S.role];
+  const u = USERS[S.role];
+  let html = '<aside class="side' + (S.navOpen ? ' open' : '') + '"><div class="side-top"><div class="logo"><span class="logo-mark">GCC</span>School ERP</div><div class="role-badge"><span class="avatar">' + u[0] + '</span><div><b>' + esc(u[1]) + '</b>' + ROLE_NAME[S.role] + ' · ' + esc(u[2]) + '</div></div></div><nav class="nav" aria-label="Modules">';
+  GROUPS.forEach(([g, mods]) => {
+    const here = mods.filter((m) => names.includes(m));
+    if (!here.length) return;
+    html += '<div class="nav-group">' + g + '</div>';
+    here.forEach((m) => {
+      const i = names.indexOf(m), on = S.view === 'module' && i === S.mod, b = (BADGE[S.role] || {})[m];
+      html += '<button class="nav-item' + (on ? ' on' : '') + '" data-a="nav" data-i="' + i + '">' + icon(MI[m]) + '<span>' + esc(SHORT[m] || m) + '</span>' + (b ? '<span class="count">' + b + '</span>' : '') + '</button>';
+    });
+  });
+  html += '<div class="nav-group">Reference</div><button class="nav-item' + (S.view === 'flow' ? ' on' : '') + '" data-a="flow">' + icon('map') + '<span>Workflow map</span></button>';
+  html += '</nav><div class="side-foot"><button class="nav-item" data-a="logout">' + icon('logout') + '<span>Sign out</span></button></div></aside>';
+  return html;
+}
+function topHTML() {
+  const u = USERS[S.role];
+  const q = S.q.trim().toLowerCase();
+  const hits = q ? SUB[S.role].map((m, i) => [m, i]).filter(([m]) => m.toLowerCase().includes(q)) : [];
+  const name = SUB[S.role][S.mod];
+  const group = (GROUPS.find(([, ms]) => ms.includes(name)) || ['Workspace'])[0];
+  const crumb = S.view === 'flow' ? '<span>Reference</span><span class="sep">/</span><b>Workflow map</b>' : '<span>' + group + '</span><span class="sep">/</span><b>' + esc(SHORT[name] || name) + '</b>';
+  const notes = NOTIFS[S.role];
+  return '<header class="top"><button class="burger" data-a="burger" aria-label="Open menu">' + icon('menu') + '</button>' +
+    '<nav class="top-crumb" aria-label="Breadcrumb">' + crumb + '</nav>' +
+    '<div class="top-right">' +
+    '<div class="search">' + icon('search') + '<input class="input" id="q" placeholder="Search" value="' + esc(S.q) + '" autocomplete="off" aria-label="Search modules"><kbd>/</kbd><div class="search-res' + (hits.length ? ' show' : '') + '">' + hits.map(([m, i]) => '<button data-a="nav" data-i="' + i + '">' + icon(MI[m]) + esc(m) + '</button>').join('') + '</div></div>' +
+    '<button class="icon-btn" data-a="flow" aria-label="Help: workflow map" title="Workflow map">' + icon('map') + '</button>' +
+    '<div style="position:relative"><button class="icon-btn" data-a="bell" aria-label="Notifications, ' + notes.length + ' new">' + icon('bell') + '<span class="dot">' + notes.length + '</span></button><div class="pop' + (S.bell ? ' show' : '') + '"><div class="pop-h">Notifications<button data-a="bell">Mark all read</button></div>' + notes.map(([a, b, ic]) => '<div class="note-item"><span class="ni">' + icon(ic) + '</span><div><b>' + esc(a) + '</b><span>' + esc(b) + '</span></div></div>').join('') + '</div></div>' +
+    '<span class="vsep"></span>' +
+    '<div style="position:relative"><button class="user-btn" data-a="umenu" aria-label="Account menu"><span class="avatar">' + u[0] + '</span><div><b>' + esc(u[1]) + '</b><span>' + ROLE_LONG[S.role] + '</span></div>' + icon('down') + '</button>' +
+    '<div class="pop menu' + (S.umenu ? ' show' : '') + '"><div class="menu-head"><span class="avatar">' + u[0] + '</span><div><b>' + esc(u[1]) + '</b><span>' + esc(u[3]) + '</span><br><span class="role-pill">' + ROLE_LONG[S.role] + '</span></div></div>' +
+    (SUB[S.role].includes('My Profile & Account') ? '<button data-a="nav" data-i="' + SUB[S.role].indexOf('My Profile & Account') + '">' + icon('user') + 'My profile</button>' : '') +
+    '<button data-a="flow">' + icon('map') + 'Workflow map</button><button data-a="toast" data-m="Password change opens here">' + icon('key') + 'Change password</button><button class="danger" data-a="logout">' + icon('logout') + 'Sign out</button></div></div>' +
+    '</div></header>';
+}
+function moduleHTML() {
+  const names = SUB[S.role];
+  const name = names[S.mod];
+  const ri = ['student', 'faculty', 'hoi'].indexOf(S.role);
+  const lk = LK[name];
+  const panels = SCR[S.role][name] || [];
+  const tabs = panels.filter((p) => p.t !== 'K' && p.t !== 'LAD');
+  const filter = S.role === 'student' ? '' : '<select class="filter" data-a="prog" aria-label="Programme filter">' + ['All programmes', 'AEIAP', 'AEUAP', 'AEUTP'].map((p) => '<option' + (S.prog === p ? ' selected' : '') + '>' + p + '</option>').join('') + '</select>';
+  let html = '<div class="page-head"><div><h1>' + esc(name) + '</h1>' + (lk ? '<p>' + esc(lk[ri]) + '.</p>' : '') + '</div><div style="display:flex;gap:10px;align-items:center">' + filter + '<span class="badge-proto">Sample data</span></div></div>';
+  if (lk) html += '<div class="who">' + ['Student', 'Faculty', 'HOI'].map((w, i) => '<div class="who-card' + (i === ri ? ' me' : '') + '"><span class="role-ic">' + icon(ROLE_IC[w]) + '</span><div><b>' + w + (i === ri ? ' · you' : '') + '</b>' + esc(lk[i]) + '</div></div>').join('') + '</div>';
+  if (tabs.length > 1) html += '<div class="tabs" role="tablist"><button class="tab' + (S.tab === 'all' ? ' on' : '') + '" data-a="tab" data-t="all">All</button>' + tabs.map((p) => '<button class="tab' + (S.tab === p.title ? ' on' : '') + '" data-a="tab" data-t="' + esc(p.title) + '">' + esc(p.title) + '</button>').join('') + '</div>';
+  const shown = panels.map((p, i) => [p, i]).filter(([p]) => S.tab === 'all' || p.title === S.tab || (p.t === 'K'));
+  html += '<div class="grid">' + shown.map(([p, i]) => panelHTML(p, S.role + '/' + S.mod + '/' + i)).join('') + '</div>';
+  return html;
+}
+function flowHTML() {
+  const node = (s, b, dark) => '<div class="node' + (dark ? ' dark' : '') + '"><small>' + s + '</small><b>' + b + '</b></div>';
+  const arr = '<div class="arrow">' + icon('right') + '</div>';
+  let html = '<div class="page-head"><div><h1>Workflow map</h1><p>How each user moves through the ERP, how tickets escalate, and who does what at each stage of the programme.</p></div>' + (S.role ? '' : '<button class="btn primary" data-a="back">Back to sign in</button>') + '</div>';
+  html += '<section class="card full"><div class="card-h"><h3>1. Navigation flow</h3></div><div class="card-b">';
+  [['Student', 'student', 'Attendance · classes · next exam · tickets', 'Attendance, LMS, Fees, Requests, Support', 'Raise ticket · Pay fees · Apply leave'], ['Faculty', 'faculty', 'Classes today · to mark · results to send', 'Attendance, LMS & Results, Courses, Support', 'Mark attendance · Send results · Reply L1'], ['HOI', 'hoi', 'Institute attendance · at-risk · breaches', 'Approvals, Batches, Timetable, Escalations', 'Approve · Release results · Reassign']].forEach(([r, id, d, m, a]) => {
+    html += '<div class="lane"><div class="lane-tag"><span class="role-ic">' + icon(ROLE_IC[r]) + '</span>' + r + '</div><div class="flow-row">' + node('Step 1', 'Sign in', true) + arr + node('Step 2', r + ' dashboard') + arr + node(SUB[id].length + ' modules', m) + arr + node('Actions', a) + arr + node('Result', 'Email · WhatsApp · app alert') + '</div></div>';
+  });
+  html += '</div></section>';
+  html += '<section class="card full"><div class="card-h"><h3>2. Hierarchy and escalation path</h3></div><div class="card-b">' + ladderHTML() + '</div></section>';
+  html += '<section class="card full"><div class="card-h"><h3>3. Key approval processes</h3></div><div class="card-b"><div class="proc">' + PROCESSES.map(([t, steps]) =>
+    '<div><div style="font-weight:700;margin-bottom:10px">' + t + '</div><div class="flow-row">' + steps.map(([w, d], i) => (i ? arr : '') + '<div class="node" style="min-width:0;flex:1 1 120px"><small>' + w + '</small><b style="font-size:12.5px;font-weight:600">' + d + '</b></div>').join('') + '</div></div>').join('') + '</div></div></section>';
+  html += '<section class="card full"><div class="card-h"><h3>4. User journey by stage</h3></div><div class="card-b journey"><div class="tbl-wrap"><table><thead><tr><th></th>' + STAGES.map((s, i) => '<th class="stage"><small>Stage ' + (i + 1) + '</small>' + s + '</th>').join('') + '</tr></thead><tbody>' +
+    Object.entries(JOURNEY).map(([r, cols]) => '<tr class="r' + r[0].toLowerCase() + '"><td class="rl">' + r + '</td>' + cols.map((c) => '<td>' + (c.length > 1 ? '<ul>' + c.map((x) => '<li>' + x + '</li>').join('') + '</ul>' : c[0]) + '</td>').join('') + '</tr>').join('') +
+    '</tbody></table></div><p class="muted" style="font-size:12.5px;margin:12px 0 0">Read each column top to bottom: the Student acts, the Faculty checks, the HOI approves or monitors. Parent has no login and only receives emails and alerts.</p></div></section>';
+  return html;
+}
+function render() {
+  const app = document.getElementById('app');
+  const focused = document.activeElement && document.activeElement.id === 'q';
+  if (!S.role) {
+    app.innerHTML = S.view === 'flow' ? '<div class="content" style="margin:0 auto">' + flowHTML() + '</div>' : loginHTML();
+    return;
+  }
+  app.innerHTML = '<div class="shell">' + sideHTML() + '<div class="main">' + topHTML() + '<main class="content">' + (S.view === 'flow' ? flowHTML() : moduleHTML()) + '</main></div></div>';
+  if (focused) { const q = document.getElementById('q'); q.focus(); q.setSelectionRange(q.value.length, q.value.length); }
+}
+
+/* ---------- Events ---------- */
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-a]');
+  if (!b) { if (e.target.closest('.search, .pop')) return; if (S.bell || S.umenu || S.q) set({ bell: false, umenu: false, q: '' }); return; }
+  const a = b.dataset.a, k = b.dataset.k;
+  if (a === 'sel' || a === 'prog') return;
+  if (a !== 'bell' && a !== 'umenu') { S.bell = false; S.umenu = false; }
+  if (a === 'pwtoggle') { S.email = document.getElementById('email').value; return set({ showPw: !S.showPw }); }
+  if (a === 'demo') { S.email = b.dataset.e; render(); document.getElementById('pw').value = DEMO_PASSWORD; return; }
+  if (a === 'umenu') return set({ umenu: !S.umenu, bell: false });
+  if (a === 'logout') return set({ role: null, view: 'module', email: '', err: '', busy: false });
+  if (a === 'nav') { window.scrollTo(0, 0); return set({ mod: +b.dataset.i, tab: 'all', view: 'module', navOpen: false, q: '' }); }
+  if (a === 'flow') { window.scrollTo(0, 0); return set({ view: 'flow', navOpen: false }); }
+  if (a === 'flowGuest') return set({ view: 'flow' });
+  if (a === 'back') return set({ view: 'module' });
+  if (a === 'tab') return set({ tab: b.dataset.t });
+  if (a === 'calv') return set({ calView: b.dataset.v });
+  if (a === 'calnav') { const d = new Date(S.calY, S.calM + +b.dataset.d, 1); return set({ calY: d.getFullYear(), calM: d.getMonth() }); }
+  if (a === 'caltoday') return set({ calView: 'month', calY: 2026, calM: 11, calDay: TODAY });
+  if (a === 'calday' || a === 'calgo') { const [y, m] = k.split('-').map(Number); return set({ calDay: k, calY: y, calM: m - 1, calView: 'month' }); }
+  if (a === 'calmon') return set({ calView: 'month', calY: +b.dataset.y, calM: +b.dataset.m, calDay: ymd(+b.dataset.y, +b.dataset.m, 1) });
+  if (a === 'burger') return set({ navOpen: !S.navOpen });
+  if (a === 'bell') return set({ bell: !S.bell, umenu: false });
+  if (a === 'done') { S.done[k] = true; render(); return toast(b.dataset.m); }
+  if (a === 'send') { S.sent[k] = true; render(); return toast(b.dataset.m); }
+  if (a === 'att') { S.att[k] = b.dataset.v; return render(); }
+  if (a === 'allp') { for (let i = 0; i < +b.dataset.n; i++) S.att[k + '/' + i] = 'P'; render(); return toast('Everyone marked present'); }
+  if (a === 'ack') { S.acked = true; render(); return toast('SOP accepted and signed'); }
+  if (a === 'toast') return toast(b.dataset.m);
+});
+document.addEventListener('change', (e) => {
+  const t = e.target;
+  if (t.dataset && t.dataset.a === 'sel') S.sel[t.dataset.k] = +t.value;
+  if (t.dataset && t.dataset.a === 'prog') { set({ prog: t.value }); toast('Showing ' + t.value); }
+});
+/* Sign in: the role is looked up from the account, not chosen by the user */
+document.addEventListener('submit', (e) => {
+  if (e.target.id !== 'loginForm') return;
+  e.preventDefault();
+  const email = document.getElementById('email').value.trim().toLowerCase();
+  const pw = document.getElementById('pw').value;
+  S.email = email;
+  if (!email || !pw) return set({ err: 'Enter your email or student ID and password.' });
+  const role = ACCOUNTS[email];
+  if (!role || pw !== DEMO_PASSWORD) return set({ err: 'Email or password is incorrect. Try again, or use Forgot password.' });
+  set({ busy: true, err: '' });
+  setTimeout(() => { set({ role, busy: false, mod: 0, tab: 'all', view: 'module', q: '', prog: 'All programmes' }); toast('Welcome, ' + USERS[role][1]); }, 600);
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === '/' && S.role && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') { e.preventDefault(); document.getElementById('q').focus(); }
+  if (e.key === 'Escape' && (S.bell || S.umenu || S.q)) set({ bell: false, umenu: false, q: '' });
+});
+document.addEventListener('input', (e) => { if (e.target.id === 'q') set({ q: e.target.value }); });
+render();
+</script>
+</body>
+</html>
