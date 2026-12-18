@@ -253,38 +253,50 @@ td.act{text-align:right;white-space:nowrap}
 .badge-proto{font-size:12px;background:var(--warn-bg);color:var(--warn);border-radius:999px;padding:4px 12px;font-weight:600}
 
 /* ---------- Calendar ---------- */
-.cal-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 18px 10px}
-.cal-nav{display:flex;align-items:center;gap:6px}
-.cal-nav h3{margin:0 10px 0 6px;font-size:18px;letter-spacing:-.01em;min-width:150px}
-.icon-btn.sq{width:32px;height:32px;border:1px solid var(--line)}
-.seg2{display:flex;background:var(--bg);border-radius:9px;padding:3px}
-.seg2 button{border:0;background:none;padding:6px 14px;border-radius:7px;font-size:12.5px;font-weight:600;color:var(--ink-3)}
-.seg2 button.on{background:#fff;color:var(--brand-600);box-shadow:0 1px 2px rgba(0,0,0,.08)}
-.cal-legend{display:flex;gap:16px;flex-wrap:wrap;padding:0 18px 14px;font-size:12px;color:var(--ink-2)}
+.cal-card{overflow:hidden}
+.cal-title{display:flex;align-items:center;gap:10px;background:var(--deep);color:#fff;padding:12px 18px;font-size:15px;font-weight:600}
+.cal-title .btn{margin-left:auto;height:30px;background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3);color:#fff}
+.cal-bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:14px 18px 8px}
+.cal-bar h3{margin:0;font-size:20px;font-weight:600;text-align:center;letter-spacing:-.01em;white-space:nowrap}
+.cal-nav{display:flex;align-items:center;gap:8px}
+.btn-group{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#fff}
+.btn-group button{border:0;background:#fff;height:34px;min-width:36px;padding:0 10px;display:flex;align-items:center;gap:6px;color:var(--ink-2);font-size:12.5px;font-weight:600}
+.btn-group button+button{border-left:1px solid var(--line)}
+.btn-group button:hover{background:var(--bg)}
+.btn-group button.on{background:var(--brand-50);color:var(--brand-600)}
+.btn-group svg.i{width:16px;height:16px}
+.views{justify-self:end}
+.jump{position:relative;width:36px;height:36px;border:1px solid var(--line);border-radius:9px;display:grid;place-items:center;color:var(--ink-2);cursor:pointer;background:#fff}
+.jump:hover{background:var(--bg)}
+.jump svg.i{width:16px;height:16px}
+.jump input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.cal-legend{display:flex;gap:16px;flex-wrap:wrap;padding:4px 18px 12px;font-size:12px;color:var(--ink-2)}
 .cal-legend span{display:flex;align-items:center;gap:6px}.cal-legend i{width:8px;height:8px;border-radius:2px}
-.cal-wrap{display:grid;grid-template-columns:minmax(0,1fr) 280px;border-top:1px solid var(--line)}
-.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
-.cal-head span{padding:10px 10px 8px;font-size:11.5px;font-weight:600;color:var(--ink-3);text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid var(--line)}
-.cal-cell{min-height:112px;border:0;border-right:1px solid #F0EEF3;border-bottom:1px solid #F0EEF3;background:#fff;padding:6px 6px 8px;text-align:left;display:flex;flex-direction:column;gap:4px;min-width:0}
-.cal-cell:nth-child(7n){border-right:0}
-.cal-cell:hover{background:#FBFAFD}
-.cal-cell.wk{background:#FCFBFD}
-.cal-cell.out{background:#FAFAFB}.cal-cell.out .cal-d{color:#BDB8C4}
-.cal-cell.sel{box-shadow:inset 0 0 0 2px var(--brand)}
-.cal-d{font-size:12.5px;font-weight:600;color:var(--ink-2);width:26px;height:26px;display:grid;place-items:center;border-radius:50%}
-.cal-d.today{background:var(--brand);color:#fff}
-.cal-pill{display:block;font-size:11.5px;font-weight:600;border-radius:5px;padding:3px 6px;border-left:3px solid;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cal-more{font-size:11px;color:var(--ink-3);padding-left:4px}
-.cal-side{border-left:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:8px}
-.cal-side-h small{display:block;font-size:11px;font-weight:600;color:var(--ink-3);text-transform:uppercase;letter-spacing:.05em}
-.cal-side-h b{font-size:16px}
-.cal-ev{border-left:3px solid;background:var(--bg);border-radius:6px;padding:8px 10px}
-.cal-ev b{display:block;font-size:13px;font-weight:600}.cal-ev span{font-size:12px;color:var(--ink-3)}
-.cal-up{display:flex;gap:10px;align-items:center;border:0;background:none;text-align:left;padding:6px;border-radius:8px}
-.cal-up:hover{background:var(--bg)}
-.cal-up > span:last-child b{display:block;font-size:13px;font-weight:600}.cal-up > span:last-child span{font-size:11.5px;font-weight:600}
-.cal-date{width:40px;height:44px;border-radius:8px;border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10.5px;color:var(--ink-3);text-transform:uppercase;flex:none;background:#fff}
-.cal-date b{font-size:15px;color:var(--ink);line-height:1}
+.mgrid{margin:0 18px 18px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.mhead,.mbody{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.mhead span{text-align:center;padding:10px 6px;font-size:13px;font-weight:700;color:var(--ink);background:#FAF9FC;border-bottom:1px solid var(--line)}
+.mcell{min-height:128px;border-right:1px solid #EEEBF2;border-bottom:1px solid #EEEBF2;padding:4px 4px 8px;display:flex;flex-direction:column;gap:3px;min-width:0;background:#fff}
+.mcell:nth-child(7n){border-right:0}
+.mcell.out{background:#FBFBFC}.mcell.out .mday{color:#B9B4C1}
+.mcell.today{background:#FFF8E1}
+.mcell.sel{box-shadow:inset 0 0 0 2px var(--brand)}
+.mday{align-self:flex-end;border:0;background:none;font-size:13px;font-weight:600;color:var(--ink-2);min-width:28px;height:26px;border-radius:13px;padding:0 6px}
+.mday:hover{background:var(--brand-50)}
+.mcell.today .mday{background:var(--brand);color:#fff}
+.ev{display:block;width:100%;text-align:left;border:0;border-radius:4px;padding:3px 6px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.ev b{font-weight:700;margin-right:2px}
+.ev:hover{filter:brightness(.96)}
+.ev-assessment{background:#EEF6E9;color:#2C6A1F}.ev-holiday{background:#FFF4D6;color:#8A5A00}.ev-event{background:#E8F0FC;color:#1F4F9B}
+.ev-trimester{background:#E6F4EC;color:#18703A}.ev-prof{background:#F3EAF9;color:#5B2A86}.ev-deadline{background:#FDE9E9;color:#A3211F}
+.more{border:0;background:none;text-align:left;font-size:11.5px;font-weight:600;color:var(--brand);padding:2px 6px}
+.wgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin:0 18px 18px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.wcol{border-right:1px solid #EEEBF2;min-height:320px;padding:0 6px 10px;display:flex;flex-direction:column;gap:6px}
+.wcol:last-child{border-right:0}
+.wcol.today{background:#FFF8E1}
+.whead{border:0;background:none;display:flex;flex-direction:column;align-items:center;padding:10px 0 8px;border-bottom:1px solid #EEEBF2;margin:0 -6px 4px}
+.whead span{font-size:12px;color:var(--ink-3);font-weight:600}.whead b{font-size:20px}
+.wev{border-radius:6px;padding:6px 8px;font-size:12.5px;line-height:1.35}
+.wev b{display:block;font-size:11.5px}
 .year-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;padding:4px 18px 18px}
 .year-m{border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px;text-align:left}
 .year-m:hover{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-50)}
@@ -295,8 +307,82 @@ td.act{text-align:right;white-space:nowrap}
 .mini .yd{height:22px;display:grid;place-items:center;border-radius:5px;color:var(--ink-2)}
 .mini .yd.today{outline:2px solid var(--brand);outline-offset:-2px}
 .list-month{background:#FAF9FC;font-weight:700;color:var(--brand-600);font-size:12.5px}
-@media (max-width:1100px){.cal-wrap{grid-template-columns:1fr}.cal-side{border-left:0;border-top:1px solid var(--line)}}
-@media (max-width:700px){.cal-cell{min-height:64px}.cal-pill{font-size:0;padding:0;height:6px;border-left:0}.cal-more{display:none}}
+.cal-pill{display:inline-block;font-size:11.5px;font-weight:600;border-radius:5px;padding:3px 8px;border-left:3px solid}
+.cal-ev{border-left:3px solid;background:var(--bg);border-radius:6px;padding:10px 12px;margin-top:8px}
+.cal-ev b{display:block;font-size:13.5px;font-weight:600}.cal-ev span{font-size:12.5px;color:var(--ink-3)}
+.modal-bg{position:fixed;inset:0;background:rgba(20,10,40,.4);display:grid;place-items:center;z-index:90;padding:16px;animation:in .15s ease}
+.modal{background:#fff;border-radius:16px;width:100%;max-width:460px;padding:18px 20px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.modal-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.modal-h small{display:block;font-size:11px;font-weight:600;color:var(--ink-3);text-transform:uppercase;letter-spacing:.05em}
+.modal-h b{font-size:17px}
+
+/* ---------- Portal dashboard ---------- */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.tile{position:relative;overflow:hidden;border-radius:14px;padding:20px 22px;color:#fff;min-height:150px;display:flex;flex-direction:column;gap:4px;box-shadow:0 8px 22px rgba(30,15,60,.12)}
+.tile::after{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.12)}
+.tile .tl{font-size:14px;font-weight:600;opacity:.92}
+.tile .tv{font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.tile .tn{font-size:13px;opacity:.9}
+.tbtn{margin-top:auto;align-self:flex-start;border:0;background:rgba(255,255,255,.22);color:#fff;font-weight:600;font-size:12.5px;border-radius:16px;padding:7px 14px;position:relative;z-index:1}
+.tbtn:hover{background:rgba(255,255,255,.32)}
+.t-green{background:linear-gradient(135deg,#1FA187,#3CC5A6)}.t-rose{background:linear-gradient(135deg,#DB4B66,#F07D8E)}
+.t-blue{background:linear-gradient(135deg,#2E57C4,#4A8BE8)}.t-amber{background:linear-gradient(135deg,#E08A12,#F5B342)}
+.daybar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.daytitle{font-size:15px;margin:0 auto 0 6px}
+.cls{display:grid;grid-template-columns:64px minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid #F0EEF3}
+.cls:last-child{border-bottom:0}
+.cls-t{display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--brand-50);border-radius:10px;height:52px}
+.cls-t b{font-size:14px;color:var(--brand-600)}.cls-t span{font-size:11px;color:var(--ink-3)}
+.cls-b b{display:block;font-weight:600}.cls-b span{font-size:12.5px;color:var(--ink-3)}
+.empty{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:36px 12px;color:var(--ink-3)}
+.empty svg.i{width:32px;height:32px;color:#C9C2D6}.empty b{color:var(--ink)}
+.att-wrap{display:flex;gap:22px;align-items:center;padding-bottom:10px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+.donut{--p:0;width:112px;height:112px;border-radius:50%;background:conic-gradient(#2E9E5B calc(var(--p)*1%),#EEEAF3 0);display:grid;place-items:center;flex:none}
+.donut div{width:84px;height:84px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.donut b{font-size:22px}.donut span{font-size:11px;color:var(--ink-3)}
+.att-legend{font-size:12.5px;display:flex;flex-direction:column;gap:6px;color:var(--ink-2)}
+.att-legend div{display:flex;align-items:center;gap:8px}.att-legend i{width:10px;height:10px;border-radius:3px}
+.att-legend p{margin:4px 0 0;font-size:12px}
+.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.q{padding:18px;display:flex;flex-direction:column;gap:10px}
+.q-h{display:flex;align-items:center;gap:10px}
+.q-h .ni{width:36px;height:36px;border-radius:10px;background:var(--brand-50);color:var(--brand);display:grid;place-items:center}
+.q-h b{font-size:15px}
+.q p{margin:0;font-size:13px;color:var(--ink-2);line-height:1.5;flex:1}
+.q-b{display:flex;gap:8px;flex-wrap:wrap}
+.card-h.tabbed{padding-bottom:0;border-bottom:1px solid var(--line);margin-bottom:6px;align-items:flex-end}
+.ttl{display:flex;align-items:center;gap:8px;padding-bottom:12px;color:var(--brand-600)}
+.mini-tabs{display:flex;gap:2px}
+.mini-tabs button{border:0;background:none;padding:8px 12px 10px;font-size:13px;font-weight:600;color:var(--ink-3);border-bottom:2px solid transparent;display:flex;align-items:center;gap:6px}
+.mini-tabs button.on{color:var(--ink);border-bottom-color:var(--brand)}
+.cnt{background:#E0475A;color:#fff;border-radius:9px;font-size:10.5px;padding:1px 6px}
+/* dashboard sections reached from sidebar sub-links */
+[id^="dsec-"]{scroll-margin-top:calc(var(--head-h) + 16px)}
+.flash{animation:flash 1.6s ease}
+@keyframes flash{0%,40%{box-shadow:0 0 0 3px var(--brand-100),var(--shadow)}100%{box-shadow:var(--shadow)}}
+/* sidebar submenus */
+.nav-item .chev{margin-left:auto;width:16px;height:16px;transition:transform .15s}
+.nav-item.open .chev{transform:rotate(180deg)}
+.nav-item .count+.chev{margin-left:6px}
+.subnav{margin:2px 0 6px 25px;padding-left:16px;border-left:1.5px dashed #D9D4E2;display:flex;flex-direction:column}
+.sub-item{border:0;background:none;text-align:left;padding:8px 12px;border-radius:8px;font-size:13.5px;color:#55505E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sub-item:hover{background:#F4F1F8;color:var(--deep)}
+.sub-item.on{color:var(--deep);font-weight:600;background:var(--brand-50)}
+.shell.collapsed .subnav,.shell.collapsed .nav-item .chev{display:none}
+.top-icons{display:flex;gap:4px}
+@media (max-width:1100px){.cal-bar{grid-template-columns:1fr}.cal-bar h3{text-align:left}.views{justify-self:start}}
+@media (max-width:700px){.mcell{min-height:70px}.ev{font-size:0;height:6px;padding:0}.ev b{display:none}.more{display:none}.wgrid{grid-template-columns:1fr}.wcol{min-height:0;border-right:0;border-bottom:1px solid #EEEBF2}.cls{grid-template-columns:56px 1fr}.views span{display:none}}
+
+/* ---------- QR attendance ---------- */
+.qr-wrap{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.qr{display:grid;grid-template-columns:repeat(25,1fr);width:220px;height:220px;padding:12px;background:#fff;border:1px solid var(--line);border-radius:12px;flex:none}
+.qr i{display:block}.qr i.on{background:#1B1A1F}
+.qr-info{flex:1 1 280px;display:flex;flex-direction:column;gap:8px}
+.qr-info p{margin:0;font-size:13px;line-height:1.5}
+.mini-stat{background:var(--bg);border-radius:10px;padding:10px 14px}.mini-stat b{font-size:22px;display:block}.mini-stat span{font-size:12px;color:var(--ink-3)}
+.scanner{margin:14px 0;height:220px;border-radius:12px;background:#1C1430;position:relative;display:grid;place-items:center;overflow:hidden}
+.scanner span{width:140px;height:140px;border:3px solid #F5A524;border-radius:14px;box-shadow:0 0 0 999px rgba(0,0,0,.25)}
+.scanner p{position:absolute;bottom:12px;left:0;right:0;text-align:center;color:#DDD5EB;font-size:12.5px;margin:0}
 
 /* ---------- Workflow map ---------- */
 .flow-row{display:flex;align-items:center;gap:0;flex-wrap:wrap;row-gap:12px}
@@ -478,65 +564,6 @@ const ymd = (y, m, d) => y + '-' + pad(m + 1) + '-' + pad(d);
 const fmtDate = (s) => { const [y, m, d] = s.split('-').map(Number); return d + ' ' + MONTHS[m - 1].slice(0, 3) + ' ' + y; };
 function eventsOn(date) { return CAL_EVENTS.filter(([s, , , e]) => date >= s && date <= (e || s)); }
 function calPill(t, label) { const c = CAL_TYPES[t]; return '<span class="cal-pill" style="background:' + c[2] + ';color:' + c[1] + ';border-left-color:' + c[1] + '">' + esc(label) + '</span>'; }
-function calendarHTML() {
-  const y = S.calY, m = S.calM;
-  const title = S.calView === 'year' ? 'Academic year 2026–27' : MONTHS[m] + ' ' + y;
-  const views = [['month', 'Month'], ['year', 'Year'], ['list', 'List']];
-  let html = '<section class="card full"><div class="cal-bar"><div class="cal-nav">' +
-    (S.calView === 'month' ? '<button class="icon-btn sq" data-a="calnav" data-d="-1" aria-label="Previous month"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button class="icon-btn sq" data-a="calnav" data-d="1" aria-label="Next month"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>' : '') +
-    '<h3>' + title + '</h3><button class="btn sm" data-a="caltoday">Today</button></div>' +
-    '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">' + (S.role === 'hoi' ? '<button class="btn sm primary" data-a="toast" data-m="Add event form opens here">+ Add event</button>' : '') +
-    '<div class="seg2" role="tablist">' + views.map(([v, l]) => '<button class="' + (S.calView === v ? 'on' : '') + '" data-a="calv" data-v="' + v + '">' + l + '</button>').join('') + '</div></div></div>' +
-    '<div class="cal-legend">' + Object.values(CAL_TYPES).map(([l, c]) => '<span><i style="background:' + c + '"></i>' + l + '</span>').join('') + '</div>';
-  if (S.calView === 'month') {
-    const first = new Date(y, m, 1), days = new Date(y, m + 1, 0).getDate(), lead = (first.getDay() + 6) % 7;
-    const prevDays = new Date(y, m, 0).getDate();
-    let cells = '';
-    const total = Math.ceil((lead + days) / 7) * 7;
-    for (let i = 0; i < total; i++) {
-      let d, mm = m, yy = y, out = false;
-      if (i < lead) { d = prevDays - lead + i + 1; mm = m - 1; out = true; } else if (i >= lead + days) { d = i - lead - days + 1; mm = m + 1; out = true; } else d = i - lead + 1;
-      const dt = new Date(yy, mm, d), key = ymd(dt.getFullYear(), dt.getMonth(), dt.getDate());
-      const ev = eventsOn(key), wk = i % 7 >= 5;
-      cells += '<button class="cal-cell' + (out ? ' out' : '') + (wk ? ' wk' : '') + (key === S.calDay ? ' sel' : '') + '" data-a="calday" data-k="' + key + '" aria-label="' + fmtDate(key) + ', ' + ev.length + ' events"><span class="cal-d' + (key === TODAY ? ' today' : '') + '">' + dt.getDate() + '</span>' +
-        ev.slice(0, 2).map(([, l, t]) => calPill(t, l)).join('') + (ev.length > 2 ? '<span class="cal-more">+' + (ev.length - 2) + ' more</span>' : '') + '</button>';
-    }
-    const sel = eventsOn(S.calDay);
-    html += '<div class="cal-wrap"><div><div class="cal-grid cal-head">' + ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d) => '<span>' + d + '</span>').join('') + '</div><div class="cal-grid">' + cells + '</div></div>' +
-      '<aside class="cal-side"><div class="cal-side-h"><small>' + (S.calDay === TODAY ? 'Today' : 'Selected day') + '</small><b>' + fmtDate(S.calDay) + '</b></div>' +
-      (sel.length ? sel.map(([s, l, t, e]) => '<div class="cal-ev" style="border-left-color:' + CAL_TYPES[t][1] + '"><b>' + esc(l) + '</b><span>' + CAL_TYPES[t][0] + (e ? ' · ' + fmtDate(s) + ' – ' + fmtDate(e) : '') + '</span></div>').join('') : '<div class="muted" style="font-size:13px;padding:8px 0">Nothing scheduled.</div>') +
-      '<div class="cal-side-h" style="margin-top:18px"><small>Coming up</small></div>' +
-      CAL_EVENTS.filter(([s, , , e]) => (e || s) >= TODAY).slice(0, 5).map(([s, l, t]) => '<button class="cal-up" data-a="calgo" data-k="' + s + '"><span class="cal-date"><b>' + Number(s.slice(8)) + '</b>' + MONTHS[+s.slice(5, 7) - 1].slice(0, 3) + '</span><span><b>' + esc(l) + '</b><span style="color:' + CAL_TYPES[t][1] + '">' + CAL_TYPES[t][0] + '</span></span></button>').join('') +
-      '</aside></div>';
-  } else if (S.calView === 'year') {
-    html += '<div class="year-grid">';
-    for (let k = 0; k < 12; k++) {
-      const mm = (7 + k) % 12, yy = k < 5 ? 2026 : 2027;
-      const first = new Date(yy, mm, 1), days = new Date(yy, mm + 1, 0).getDate(), lead = (first.getDay() + 6) % 7;
-      let cells = '';
-      for (let i = 0; i < lead; i++) cells += '<span></span>';
-      for (let d = 1; d <= days; d++) {
-        const key = ymd(yy, mm, d), ev = eventsOn(key);
-        const c = ev.length ? CAL_TYPES[ev[0][2]] : null;
-        cells += '<span class="yd' + (key === TODAY ? ' today' : '') + '"' + (c ? ' style="background:' + c[2] + ';color:' + c[1] + ';font-weight:700" title="' + esc(ev.map((x) => x[1]).join(', ')) + '"' : '') + '>' + d + '</span>';
-      }
-      const count = CAL_EVENTS.filter(([s]) => s.slice(0, 7) === yy + '-' + pad(mm + 1)).length;
-      html += '<button class="year-m" data-a="calmon" data-y="' + yy + '" data-m="' + mm + '"><div class="year-mh"><b>' + MONTHS[mm] + ' ' + yy + '</b><span>' + count + ' items</span></div><div class="mini">' + ['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((d) => '<span class="mh">' + d + '</span>').join('') + cells + '</div></button>';
-    }
-    html += '</div>';
-  } else {
-    let last = '';
-    html += '<div class="card-b"><div class="tbl-wrap"><table><thead><tr><th>Date</th><th>Event</th><th>Type</th><th>Status</th></tr></thead><tbody>' +
-      CAL_EVENTS.map(([s, l, t, e]) => {
-        const mon = MONTHS[+s.slice(5, 7) - 1] + ' ' + s.slice(0, 4);
-        const head = mon !== last ? '<tr><td colspan="4" class="list-month">' + mon + '</td></tr>' : '';
-        last = mon;
-        const status = (e || s) < TODAY ? '<span class="chip good">Done</span>' : s <= TODAY ? '<span class="chip warn">Today</span>' : '<span class="chip neutral">Upcoming</span>';
-        return head + '<tr><td><b style="font-weight:600">' + fmtDate(s) + (e ? ' – ' + fmtDate(e) : '') + '</b></td><td>' + esc(l) + '</td><td>' + calPill(t, CAL_TYPES[t][0]) + '</td><td>' + status + '</td></tr>';
-      }).join('') + '</tbody></table></div></div>';
-  }
-  return html + '</section>';
-}
 ['student', 'faculty', 'hoi'].forEach((r) => {
   const arr = SCR[r]['Academic Calendar'];
   const i = arr.findIndex((p) => p.t === 'T' && p.title === 'Upcoming dates');
@@ -626,8 +653,107 @@ const initials = (n) => n.replace(/^(Prof\.|Mr\.|Ms\.|Dr\.)\s*/, '').split(/\s+/
 const chipCls = (v) => { const t = tone(v); if (!t) return ''; return TONE.good.includes(v) ? 'good' : TONE.bad.includes(v) ? 'bad' : 'warn'; };
 const kpiIcon = (label) => /attend/i.test(label) ? 'check' : /ticket|limit|escal/i.test(label) ? 'life' : /class|today/i.test(label) ? 'clock' : /fee|due|paid|collect|refund|scholar/i.test(label) ? 'wallet' : /result|exam|acca|mock|sitting/i.test(label) ? 'award' : /student|risk|mentee/i.test(label) ? 'users' : /sop/i.test(label) ? 'shield' : /task|pending|eval/i.test(label) ? 'clip' : 'layers';
 
+/* ---------- Extra modules (portal concepts: placement, library, campus services, re-registration, QR attendance) ---------- */
+IC.target = '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>';
+IC.building = '<path d="M4 21V5l8-2v18M12 8h8v13M8 8h0M8 12h0M8 16h0M16 12h0M16 16h0"/><path d="M2 21h20"/>';
+IC.qr = '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/>';
+IC.refresh = '<path d="M20 11a8 8 0 10-2.3 5.7"/><path d="M20 4v7h-7"/>';
+Object.assign(MI, { 'Placement Hub': 'target', 'Library': 'book', 'Campus Services': 'building', 'Re-Registration': 'refresh' });
+GROUPS.splice(GROUPS.length - 1, 0, ['Career & campus', ['Placement Hub', 'Re-Registration', 'Library', 'Campus Services']]);
+Object.assign(LK, {
+  'Placement Hub': ['Uploads resume, registers for drives and events, updates progression', 'Marks placement readiness of mentees', 'Publishes drives, tracks applications and placements'],
+  'Library': ['Views issued books, due dates and fines; opens e-library', 'Recommends books for each paper', 'Monitors dues and clears them before certificates'],
+  'Campus Services': ['Applies for hostel, bus pass, parking, Wi-Fi; reports lost items', 'Not applicable', 'Approves service requests'],
+  'Re-Registration': ['Confirms details and registers for the next trimester', 'Not applicable', 'Opens the window and tracks who has registered']
+});
+const ST2 = ['Aarav Shah', 'Diya Nair', 'Kabir Mehta', 'Ananya Rao', 'Rohan Gupta', 'Isha Kapoor'];
+Object.assign(SCR.student, {
+  'Placement Hub': [
+    K('Placement', [['Status', 'Eligible', 'Placement readiness: Ready'], ['Open drives', '3', 'Apply by the closing date'], ['Applications', '2', '1 interview scheduled'], ['Resume', 'v3', 'Updated 2 Dec']]),
+    T('Open drives', ['Company / role', 'Programme', 'Package', 'Closes', 'Status'], [['Big 4 firm – Audit Associate', 'AEIAP', '[PACKAGE]', '22 Dec', 'Upcoming'], ['MNC GCC – Finance Analyst', 'AEIAP, AEUAP', '[PACKAGE]', '28 Dec', 'Upcoming'], ['US tax firm – Tax Associate', 'AEUTP', '[PACKAGE]', '5 Jan', 'Upcoming']], ['Apply', 'Applied']),
+    T('My applications', ['Company / role', 'Applied', 'Stage', 'Status'], [['Consulting firm – Analyst', '28 Nov', 'Interview on 20 Dec', 'Scheduled'], ['Bank – Reporting Associate', '15 Nov', 'Aptitude test', 'Completed']]),
+    F('Upload resume', ['Resume (PDF)|file', 'Headline|text|e.g. ACCA FR, AA passed · Excel, Power BI', 'Preferred roles|select|Audit,Financial reporting,FP&A,Tax,Any'], 'Upload resume'),
+    T('Corporate events', ['Event', 'Date', 'Mode'], [['Resume-building workshop', '19 Dec', 'On campus'], ['Big 4 pre-placement talk', '23 Dec', 'Online']], ['Register', 'Registered']),
+    T('Internship and on-job training', ['Organisation', 'Period', 'Mentor', 'Status'], [['[ORGANISATION]', 'Jun–Jul 2027', 'To be assigned', 'Pending']], ['Add details', 'Saved']),
+    F('Update progression status', ['Status|select|Studying,Placed,Higher studies,Entrepreneur,Not looking', 'Organisation|text', 'Offer letter|file'], 'Update status'),
+    F('Career aspirations', ['Target role in 2 years|text', 'Preferred city|select|Any,Mumbai,Bengaluru,Hyderabad,Pune,Gurugram,Abroad', 'Skills I want to build|area'], 'Save aspirations')
+  ],
+  'Re-Registration': [
+    K('Trimester III re-registration', [['Window', 'Open', '15 Dec – 10 Jan'], ['Fee status', 'Due', 'Clear instalment 3 first'], ['Library dues', 'Clear', 'No fines']]),
+    P('Steps', [['Confirm personal and contact details', 100], ['Confirm guardian details', 100], ['Clear dues (fee, library)', 50], ['Accept trimester declaration', 0]]),
+    F('Confirm details', ['Mobile|tel|+91 98xxxxxx10', 'Email|email|aarav.shah@gccschool.in', 'Current address|area', 'Guardian mobile|tel'], 'Confirm and re-register')
+  ],
+  'Library': [
+    K('My library', [['Books issued', '2', 'of 4 allowed'], ['Due soon', '1', 'Return by 21 Dec'], ['Fine', '₹0', 'No dues'], ['Library ID', 'GCC-LIB-0142', '']]),
+    T('Books issued', ['Title', 'Issued', 'Due', 'Status'], [['International Financial Reporting (study text)', '2 Dec', '21 Dec', 'Due'], ['Audit and Assurance (revision kit)', '9 Dec', '30 Dec', 'Active']], ['Renew', 'Renewed']),
+    L('E-library', [['Online journals and business databases', 'Access with institute login', ''], ['ACCA study hub', 'Kaplan / BPP material via LMS', ''], ['Previous question papers', 'By paper and sitting', '']]),
+    F('Request a book', ['Title|text', 'Author / publisher|text', 'Paper|select|FR,AA,FM,PM,Other'], 'Send request')
+  ],
+  'Campus Services': [
+    T('My requests', ['Service', 'Applied', 'Status'], [['Wi-Fi device registration (laptop)', '3 Aug', 'Approved'], ['Bus pass – Route 4', '1 Aug', 'Active']]),
+    F('Apply for a service', ['Service|select|Hostel room,Bus pass,Parking sticker,Wi-Fi device registration,ID card reissue', 'Details|text|e.g. route, vehicle number, device MAC', 'From|date', 'Reason|area'], 'Apply'),
+    F('Report lost or found item', ['Type|select|I lost something,I found something', 'Item|text', 'Where|text', 'When|date'], 'Report'),
+    L('Lost & found board', [['Black water bottle', 'Found · Room 204 · 16 Dec', 'Found'], ['Scientific calculator', 'Lost · Library · 14 Dec', 'Lost']])
+  ]
+});
+SCR.student['LMS, Exams & Results'].push(
+  T('Exam schedule · Trimester II', ['Date', 'Paper', 'Time', 'Venue'], [['15 Feb 2027', 'FR – Financial Reporting', '10:00–13:00', 'Exam hall A'], ['17 Feb 2027', 'AA – Audit & Assurance', '10:00–13:00', 'Exam hall A'], ['19 Feb 2027', 'FM – Financial Management', '10:00–13:00', 'Exam hall B']])
+);
+SCR.student['Support & Escalation Matrix'].push(F('Suggestion box', ['Area|select|Teaching,Facilities,LMS / ERP,Events,Other', 'Suggestion|area|Your idea to make GCC better', 'Post anonymously|select|No,Yes'], 'Submit suggestion'));
+Object.assign(SCR.hoi, {
+  'Placement Hub': [
+    K('Placements 2026–27', [['Eligible students', '84', 'Ready for drives'], ['Drives', '12', '3 open now'], ['Placed', '31', '37% of eligible'], ['Offers pending', '6', 'Awaiting letters']]),
+    F('Publish a drive', ['Company|text', 'Role|text', 'Programmes|select|AEIAP,AEUAP,AEUTP,All', 'Package|text|[PACKAGE]', 'Closes on|date', 'Eligibility|area|Attendance, papers cleared, readiness'], 'Publish drive'),
+    T('Applications', ['Student', 'Drive', 'Stage', 'Status'], [[ST2[0], 'Consulting firm – Analyst', 'Interview 20 Dec', 'Scheduled'], [ST2[1], 'Big 4 – Audit Associate', 'Shortlisted', 'Pending'], [ST2[3], 'MNC GCC – Finance Analyst', 'Offer', 'Completed']], ['Move to next stage', 'Updated']),
+    T('Progression by batch', ['Batch', 'Placed', 'Higher studies', 'Looking'], [['A1 (2025)', '22', '3', '4'], ['A2 (2026)', '9', '0', '23']])
+  ],
+  'Re-Registration': [
+    P('Trimester III re-registration by batch', [['A2 · AEIAP', 62], ['A3 · AEIAP', 48], ['U1 · AEUAP', 75], ['T1 · AEUTP', 30]]),
+    T('Not yet registered', ['Student', 'Batch', 'Blocker'], [[ST2[2], 'A2', 'Fee overdue'], [ST2[5], 'A3', 'Library fine']], ['Send reminder', 'Reminded']),
+    F('Re-registration window', ['Trimester|select|Trimester III,Trimester IV', 'Opens|date', 'Closes|date'], 'Save window')
+  ],
+  'Library': [
+    T('Students with library dues', ['Student', 'Batch', 'Books', 'Fine'], [[ST2[5], 'A3', '1 overdue', '₹ [AMOUNT]']], ['Send reminder', 'Reminded']),
+    T('Book requests', ['Title', 'Requested by', 'Paper'], [['Strategic Business Reporting kit', 'Prof. Neha Iyer', 'SBR']], ['Approve purchase', 'Approved'])
+  ],
+  'Campus Services': [
+    T('Service requests', ['Student', 'Service', 'Details', 'Status'], [[ST2[4], 'Parking sticker', 'Two-wheeler', 'Pending'], [ST2[1], 'Hostel room', 'From Jan', 'Pending']], ['Approve', 'Approved'])
+  ]
+});
+SUB.student.push('Placement Hub', 'Re-Registration', 'Library', 'Campus Services');
+SUB.hoi.splice(SUB.hoi.length - 3, 0, 'Placement Hub', 'Re-Registration', 'Library', 'Campus Services');
+/* QR class attendance: faculty shows a code, students scan it */
+SCR.faculty['Attendance'].splice(1, 0, { t: 'QR', title: 'Class QR attendance' });
+function qrArt(seed) {
+  let x = seed, cells = '';
+  const finder = (r, c) => (r < 7 && c < 7) || (r < 7 && c > 17) || (r > 17 && c < 7);
+  for (let r = 0; r < 25; r++) for (let c = 0; c < 25; c++) {
+    x = (x * 1103515245 + 12345) & 0x7fffffff;
+    let on;
+    if (finder(r, c)) { const rr = r > 17 ? r - 18 : r, cc = c > 17 ? c - 18 : c; on = rr === 0 || rr === 6 || cc === 0 || cc === 6 || (rr >= 2 && rr <= 4 && cc >= 2 && cc <= 4); }
+    else on = (x >> 8) % 2 === 0;
+    cells += '<i' + (on ? ' class="on"' : '') + '></i>';
+  }
+  return '<div class="qr" aria-label="Class QR code" role="img">' + cells + '</div>';
+}
+
+
+/* More portal concepts: course table with plan/material/attendance, fee bill and payment modes, exam forms */
+SCR.student['Courses & Course Material'].splice(1, 0,
+  T('My courses · Trimester II', ['Code', 'Course', 'Type', 'Syllabus', 'Session plan', 'Material', 'Attendance', 'Internal assessment'], [['FR-01', 'Financial Reporting', 'Core', 'PDF', 'View', 'View', '94%', '18 / 20'], ['AA-01', 'Audit & Assurance', 'Core', 'PDF', 'View', 'View', '88%', '16 / 20'], ['FM-01', 'Financial Management', 'Core', 'PDF', 'View', 'View', '90%', 'Pending'], ['XL-01', 'Advanced Excel lab', 'Skill lab', 'PDF', 'View', 'View', '82%', '9 / 10']], ['Open', 'Opened'])
+);
+SCR.student['Fees & Finance'].push(
+  T('Fee bill · Trimester II', ['Fee type', 'Bill no.', 'Last date', 'Fee'], [['Academic', 'GCC-B-2611', '15 Dec 2026', '[AMOUNT]'], ['Exam (ACCA registration support)', 'GCC-B-2612', '15 Dec 2026', '[AMOUNT]'], ['Total amount', '', '', '[AMOUNT]']]),
+  L('Payment modes', [['Online payment', 'UPI, debit / credit card, net banking, wallets', ''], ['NEFT / RTGS', 'To the institute bank account on the fee bill', ''], ['Campus pay-in slip', 'Pay at the accounts desk', '']]),
+  T('Fee documents', ['Document', 'Period'], [['Fee structure', '2026–27'], ['Income-tax fee certificate', 'FY 2026–27'], ['Misc. invoices', '2026–27']], ['Download', 'Downloaded'])
+);
+SCR.student['LMS, Exams & Results'].push(
+  F('Examination form', ['Trimester|select|Trimester II', 'Papers|select|FR, AA, FM (all),Selected papers only', 'Declaration|select|I confirm my details are correct'], 'Submit exam form'),
+  F('Apply for rechecking', ['Exam|select|Trimester I end-term', 'Paper|select|FR,AA,FM', 'Reason|area'], 'Apply'),
+  F('Supplementary / re-sit exam form', ['Exam|select|Trimester I end-term', 'Paper|select|FR,AA,FM', 'Reason|select|Failed,Absent with approved leave'], 'Apply')
+);
 /* ---------- State ---------- */
-const S = { role: null, mod: 0, tab: 'all', prog: 'All programmes', view: 'module', done: {}, sent: {}, sel: {}, att: {}, acked: false, calView: 'month', calY: NOW.getFullYear(), calM: NOW.getMonth(), calDay: TODAY, collapsed: localStorage.getItem('gcc.side') === '1', period: 'Overall', navOpen: false, bell: false, umenu: false, q: '', email: '', err: '', busy: false, showPw: false };
+const S = { role: null, mod: 0, tab: 'all', prog: 'All programmes', view: 'module', done: {}, sent: {}, sel: {}, att: {}, acked: false, calView: 'month', calY: NOW.getFullYear(), calM: NOW.getMonth(), calDay: TODAY, collapsed: localStorage.getItem('gcc.side') === '1', period: 'Overall', dayOff: 0, modal: null, qr: false, qrDone: false, qrSeed: 7, qrScans: 24, ntab: 'n', etab: 'u', open: {}, navOpen: false, bell: false, umenu: false, q: '', email: '', err: '', busy: false, showPw: false };
 const set = (patch) => { Object.assign(S, patch); render(); };
 function toast(msg) {
   const el = document.createElement('div');
@@ -704,6 +830,7 @@ function panelHTML(p, id) {
       '<div class="card-b"><div class="att-head"><b>FR · Batch A2</b><span class="stat">10:00–11:30 · Room 204</span><span class="stat">Present <b>' + n.P + '</b></span><span class="stat">Absent <b>' + n.A + '</b></span><span class="stat">Late <b>' + n.L + '</b></span></div>' + rows + foot + '</div></section>';
   }
   if (p.t === 'C') return calendarHTML();
+  if (p.t === 'QR') return '<section class="card full">' + head() + '<div class="card-b"><div class="qr-wrap">' + qrArt(S.qrSeed) + '<div class="qr-info"><b>FR · Batch A2 · 10:00–11:30 · Room 204</b><p class="muted">Show this code on the projector. Students scan it from the ERP (header button "Scan class QR") to mark themselves present. The code changes every 30 seconds so it cannot be shared.</p><div class="kpis" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:12px"><div class="mini-stat"><b>' + S.qrScans + '</b><span>scanned</span></div><div class="mini-stat"><b>' + (32 - S.qrScans) + '</b><span>not yet</span></div></div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="btn primary" data-a="qrnew">' + icon('refresh') + 'New code</button><button class="btn" data-a="toast" data-m="Opening full-screen QR for the projector">Full screen</button></div></div></div></div></section>';
   if (p.t === 'LAD') return '<section class="card full">' + head() + '<div class="card-b">' + ladderHTML() + '</div></section>';
   if (p.t === 'ACK') {
     return '<section class="card full">' + head() + '<div class="card-b"><p style="margin:0 0 14px;color:var(--ink-2);line-height:1.6">Faculty SOP v2.1, published by HOI. Read the full document, then accept with today\'s date and your digital signature.</p>' +
@@ -715,6 +842,171 @@ function ladderHTML() {
   const L = [['RAISES', 'Student', 'Raises ticket, request or message', 'Any time', 'neutral'], ['LEVEL 1', 'Faculty', 'Class doubts, attendance corrections, result and material queries', '1 working day', 'good'], ['LEVEL 2', 'HOI', 'Repeated absence, low mock scores, batch and timetable issues, discipline, faculty complaints, disputes', '3 working days', 'warn'], ['LEVEL 3', 'Management / Founder', 'Withdrawal, refund and policy exceptions', '5 working days', 'bad']];
   return '<div class="ladder">' + L.map(([lv, who, what, t, c], i) => (i ? '<div class="arrow">' + icon('right') + '</div>' : '') + '<div class="step"><small>' + lv + '</small><b>' + who + '</b><p>' + what + '</p><span class="chip ' + c + '">' + t + '</span></div>').join('') + '</div>' +
     '<div class="side-routes"><div><b>Side route:</b> Accounts for fee and refund issues</div><div><b>Side route:</b> Tech Support for LMS / ERP login and access</div><div><b>Rule:</b> a ticket moves up automatically when its time limit is crossed. Status: Inbox → Under Process → Need to Clarify → Closed.</div></div>';
+}
+
+/* ---------- Portal layout (dashboard, classes, calendar) ---------- */
+const EV_TIME = { holiday: 'All day', assessment: '09:00', event: '10:00', deadline: '17:00', trimester: '09:00', prof: '09:00' };
+CAL_EVENTS.push(
+  ['2026-12-14', 'Mentoring session: study plan', 'event'], ['2026-12-16', 'AA topic test 4', 'assessment'], ['2026-12-17', 'Power BI lab practical', 'assessment'],
+  ['2026-12-17', 'Leave approvals: last date for December', 'deadline'], ['2026-12-19', 'Parent connect meeting', 'event'], ['2026-12-22', 'FM case study 2 due', 'deadline'],
+  ['2026-12-23', 'Guest lecture: GST for finance teams', 'event'], ['2026-12-28', 'AA mock exam 3', 'assessment'], ['2026-12-29', 'Skill lab: Advanced Excel assessment', 'assessment']
+);
+CAL_EVENTS.sort((a, b) => a[0].localeCompare(b[0]));
+const addDays = (s, n) => { const [y, m, d] = s.split('-').map(Number); const t = new Date(y, m - 1, d + n); return ymd(t.getFullYear(), t.getMonth(), t.getDate()); };
+const dayName = (s) => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }); };
+const evRow = (date, [, l, t], full) => '<button class="ev ev-' + t + '" data-a="calday" data-k="' + date + '" title="' + esc(l) + '"><b>' + EV_TIME[t] + '</b> ' + esc(l) + '</button>';
+
+function calendarHTML() {
+  const y = S.calY, m = S.calM;
+  const views = [['month', 'Month', 'cal'], ['week', 'Week', 'layers'], ['year', 'Year', 'map'], ['list', 'List', 'clip']];
+  const wkStart = addDays(S.calDay, -new Date(...S.calDay.split('-').map((v, i) => i === 1 ? v - 1 : +v)).getDay());
+  const title = S.calView === 'year' ? 'Academic year 2026–27' : S.calView === 'week' ? fmtDate(wkStart) + ' – ' + fmtDate(addDays(wkStart, 6)) : S.calView === 'list' ? 'All dates · 2026–27' : MONTHS[m] + ' ' + y;
+  const canNav = S.calView === 'month' || S.calView === 'week';
+  let html = '<section class="card full cal-card"><div class="cal-title">' + icon('cal') + '<span>' + (S.role === 'hoi' ? 'Institute calendar' : 'My calendar') + '</span>' + (S.role === 'hoi' ? '<button class="btn sm" data-a="toast" data-m="Add event form opens here">+ Add event</button>' : '') + '</div>' +
+    '<div class="cal-bar"><div class="cal-nav">' + (canNav ? '<div class="btn-group"><button data-a="calnav" data-d="-1" aria-label="Previous"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button data-a="calnav" data-d="1" aria-label="Next"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>' : '') +
+    '<label class="jump" title="Jump to month">' + icon('cal') + '<input type="month" data-a="caljump" value="' + y + '-' + pad(m + 1) + '" aria-label="Jump to month"></label><button class="btn sm" data-a="caltoday">Today</button></div>' +
+    '<h3>' + title + '</h3>' +
+    '<div class="btn-group views">' + views.map(([v, l, ic]) => '<button class="' + (S.calView === v ? 'on' : '') + '" data-a="calv" data-v="' + v + '">' + icon(ic) + '<span>' + l + '</span></button>').join('') + '</div></div>' +
+    '<div class="cal-legend">' + Object.entries(CAL_TYPES).map(([k, [l, c]]) => '<span><i style="background:' + c + '"></i>' + l + '</span>').join('') + '</div>';
+  if (S.calView === 'month') {
+    const first = new Date(y, m, 1), lead = first.getDay(), days = new Date(y, m + 1, 0).getDate();
+    const total = Math.ceil((lead + days) / 7) * 7;
+    html += '<div class="mgrid"><div class="mhead">' + ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((d) => '<span>' + d + '</span>').join('') + '</div><div class="mbody">';
+    for (let i = 0; i < total; i++) {
+      const dt = new Date(y, m, i - lead + 1), key = ymd(dt.getFullYear(), dt.getMonth(), dt.getDate());
+      const out = dt.getMonth() !== m, ev = eventsOn(key);
+      html += '<div class="mcell' + (out ? ' out' : '') + (key === TODAY ? ' today' : '') + (key === S.calDay ? ' sel' : '') + '"><button class="mday" data-a="calday" data-k="' + key + '" aria-label="' + dayName(key) + ', ' + ev.length + ' items">' + dt.getDate() + '</button>' +
+        ev.slice(0, 3).map((e) => evRow(key, e)).join('') + (ev.length > 3 ? '<button class="more" data-a="calday" data-k="' + key + '">+' + (ev.length - 3) + ' more</button>' : '') + '</div>';
+    }
+    html += '</div></div>';
+  } else if (S.calView === 'week') {
+    html += '<div class="wgrid">';
+    for (let i = 0; i < 7; i++) {
+      const key = addDays(wkStart, i), ev = eventsOn(key), [yy, mm, dd] = key.split('-').map(Number);
+      html += '<div class="wcol' + (key === TODAY ? ' today' : '') + '"><button class="whead" data-a="calday" data-k="' + key + '"><span>' + ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][i] + '</span><b>' + dd + '</b></button>' +
+        (ev.length ? ev.map(([, l, t]) => '<div class="wev ev-' + t + '"><b>' + EV_TIME[t] + '</b>' + esc(l) + '</div>').join('') : '<div class="muted" style="font-size:12px;padding:8px 4px">—</div>') + '</div>';
+    }
+    html += '</div>';
+  } else if (S.calView === 'year') {
+    html += '<div class="year-grid">';
+    for (let k = 0; k < 12; k++) {
+      const mm = (7 + k) % 12, yy = k < 5 ? 2026 : 2027;
+      const lead = new Date(yy, mm, 1).getDay(), days = new Date(yy, mm + 1, 0).getDate();
+      let cells = '';
+      for (let i = 0; i < lead; i++) cells += '<span></span>';
+      for (let d = 1; d <= days; d++) {
+        const key = ymd(yy, mm, d), ev = eventsOn(key), c = ev.length ? CAL_TYPES[ev[0][2]] : null;
+        cells += '<span class="yd' + (key === TODAY ? ' today' : '') + '"' + (c ? ' style="background:' + c[2] + ';color:' + c[1] + ';font-weight:700" title="' + esc(ev.map((x) => x[1]).join(', ')) + '"' : '') + '>' + d + '</span>';
+      }
+      const count = CAL_EVENTS.filter(([s]) => s.slice(0, 7) === yy + '-' + pad(mm + 1)).length;
+      html += '<button class="year-m" data-a="calmon" data-y="' + yy + '" data-m="' + mm + '"><div class="year-mh"><b>' + MONTHS[mm] + ' ' + yy + '</b><span>' + count + ' items</span></div><div class="mini">' + ['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((d) => '<span class="mh">' + d + '</span>').join('') + cells + '</div></button>';
+    }
+    html += '</div>';
+  } else {
+    let last = '';
+    html += '<div class="card-b"><div class="tbl-wrap"><table><thead><tr><th>Date</th><th>Time</th><th>Event</th><th>Type</th><th>Status</th></tr></thead><tbody>' +
+      CAL_EVENTS.map(([s, l, t, e]) => {
+        const mon = MONTHS[+s.slice(5, 7) - 1] + ' ' + s.slice(0, 4);
+        const head = mon !== last ? '<tr><td colspan="5" class="list-month">' + mon + '</td></tr>' : '';
+        last = mon;
+        const st = (e || s) < TODAY ? '<span class="chip good">Done</span>' : s <= TODAY ? '<span class="chip warn">Today</span>' : '<span class="chip neutral">Upcoming</span>';
+        return head + '<tr><td><b style="font-weight:600">' + fmtDate(s) + (e ? ' – ' + fmtDate(e) : '') + '</b></td><td>' + EV_TIME[t] + '</td><td>' + esc(l) + '</td><td>' + calPill(t, CAL_TYPES[t][0]) + '</td><td>' + st + '</td></tr>';
+      }).join('') + '</tbody></table></div></div>';
+  }
+  return html + '</section>';
+}
+function modalHTML() {
+  if (S.qr) return '<div class="modal-bg" data-a="qrx"><div class="modal" role="dialog" aria-modal="true" aria-label="Scan class QR" data-a="noop"><div class="modal-h"><div><small>Attendance</small><b>Scan class QR</b></div><button class="icon-btn" data-a="qrx" aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>' +
+    (S.qrDone ? '<div class="success" style="margin:14px 0">' + icon('ok') + 'Marked present · FR · Batch A2 · ' + NOW.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }) + '</div>' : '<div class="scanner"><span></span><p>Point your camera at the QR code shown by your faculty.</p></div>') +
+    '<div class="form-foot"><button class="btn" data-a="qrx">Close</button>' + (S.qrDone ? '' : '<button class="btn primary" data-a="qrscan">Simulate scan</button>') + '</div></div></div>';
+  if (!S.modal) return '';
+  const ev = eventsOn(S.modal);
+  return '<div class="modal-bg" data-a="modalx"><div class="modal" role="dialog" aria-modal="true" aria-label="' + dayName(S.modal) + '" data-a="noop"><div class="modal-h"><div><small>' + (S.modal === TODAY ? 'Today' : 'Day details') + '</small><b>' + dayName(S.modal) + '</b></div><button class="icon-btn" data-a="modalx" aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>' +
+    (ev.length ? ev.map(([s, l, t, e]) => '<div class="cal-ev" style="border-left-color:' + CAL_TYPES[t][1] + '"><b>' + esc(l) + '</b><span>' + EV_TIME[t] + ' · ' + CAL_TYPES[t][0] + (e ? ' · ' + fmtDate(s) + ' – ' + fmtDate(e) : '') + '</span></div>').join('') : '<div class="muted" style="padding:12px 0">Nothing scheduled on this day.</div>') +
+    '<div class="form-foot"><button class="btn" data-a="modalx">Close</button>' + (S.role === 'hoi' ? '<button class="btn primary" data-a="toast" data-m="Add event form opens here">+ Add event</button>' : '<button class="btn primary" data-a="toast" data-m="Added to your phone calendar">Add to my calendar</button>') + '</div></div></div>';
+}
+
+/* My Classes: weekly pattern by weekday (0 = Sunday) */
+const SLOTS = [['09:00', '10:30'], ['10:45', '12:15'], ['13:30', '15:00'], ['15:15', '16:45']];
+const CLASSES = {
+  student: { 1: [[0, 'FR – Financial Reporting', 'Prof. Neha Iyer', 'Room 204'], [1, 'AA – Audit & Assurance', 'Mr. Arjun Das', 'Room 204'], [2, 'English for Work', 'British Council', 'Lab 1']], 2: [[0, 'AA – Audit & Assurance', 'Mr. Arjun Das', 'Room 204'], [1, 'FM – Financial Management', 'Ms. Priya Sen', 'Room 206'], [2, 'Power BI lab', 'Lab faculty', 'Lab 2']], 3: [[0, 'FR – Financial Reporting', 'Prof. Neha Iyer', 'Room 204'], [1, 'Advanced Excel lab', 'Lab faculty', 'Lab 2'], [2, 'English for Work', 'British Council', 'Lab 1']], 4: [[0, 'FM – Financial Management', 'Ms. Priya Sen', 'Room 206'], [1, 'AA – Audit & Assurance', 'Mr. Arjun Das', 'Room 204'], [2, 'FR revision', 'Prof. Neha Iyer', 'Room 204']], 5: [[0, 'FR mock test (LMS)', 'Prof. Neha Iyer', 'Exam hall'], [1, 'Doubt-clearing', 'All faculty', 'Room 204'], [2, 'Mentoring hour', 'Prof. Neha Iyer', 'Room 110']] },
+  faculty: { 1: [[0, 'FR · Batch A2', '32 students', 'Room 204'], [1, 'FR · Batch A3', '29 students', 'Room 205']], 2: [[2, 'FAR · Batch U1', '24 students', 'Room 301']], 3: [[0, 'FR · Batch A2', '32 students', 'Room 204'], [3, 'FR · Batch A3', '29 students', 'Room 205']], 4: [[2, 'FR revision · A2', '32 students', 'Room 204'], [3, 'FR · Batch A3', '29 students', 'Room 205']], 5: [[0, 'FR mock test (LMS) · A2', '32 students', 'Exam hall'], [1, 'Doubt-clearing · A2', 'Open', 'Room 204'], [2, 'Mentoring hour', '16 mentees', 'Room 110']] }
+};
+function classesHTML() {
+  const date = addDays(TODAY, S.dayOff);
+  const [y, m, d] = date.split('-').map(Number);
+  const wd = new Date(y, m - 1, d).getDay();
+  const hol = eventsOn(date).find((e) => e[2] === 'holiday');
+  const list = hol ? [] : ((CLASSES[S.role] || {})[wd] || []);
+  const nowMin = NOW.getHours() * 60 + NOW.getMinutes();
+  const toMin = (t) => +t.slice(0, 2) * 60 + +t.slice(3);
+  const rows = list.map(([si, title, who, room]) => {
+    const [st, en] = SLOTS[si];
+    let status, cls;
+    if (date < TODAY || (date === TODAY && nowMin > toMin(en))) { status = S.role === 'student' ? 'Attended' : 'Marked'; cls = 'good'; }
+    else if (date === TODAY && nowMin >= toMin(st)) { status = 'In progress'; cls = 'warn'; }
+    else { status = 'Upcoming'; cls = 'neutral'; }
+    const act = S.role === 'faculty' ? (status === 'Upcoming' ? '' : '<button class="btn sm" data-a="goto" data-m="Attendance">Mark attendance</button>') : (status === 'Attended' ? '<button class="btn sm ghost" data-a="toast" data-m="Opening the LMS recording">' + icon('monitor') + 'Recording</button>' : '');
+    return '<div class="cls"><div class="cls-t"><b>' + st + '</b><span>' + en + '</span></div><div class="cls-b"><b>' + esc(title) + '</b><span>' + esc(who) + ' · ' + esc(room) + '</span></div><span class="chip ' + cls + '">' + status + '</span>' + act + '</div>';
+  }).join('');
+  return '<section class="card"><div class="card-h"><h3>My classes</h3><button class="btn sm ghost" data-a="goto" data-m="Timetable & Classes">Full timetable</button></div><div class="card-b">' +
+    '<div class="daybar"><div class="btn-group"><button data-a="day" data-d="-1" aria-label="Previous day"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button data-a="day" data-d="1" aria-label="Next day"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>' +
+    '<label class="jump" title="Pick a date">' + icon('cal') + '<input type="date" data-a="dayjump" value="' + date + '" aria-label="Pick a date"></label><b class="daytitle">' + dayName(date) + '</b>' + (S.dayOff ? '<button class="btn sm" data-a="day" data-d="0">Today</button>' : '<span class="chip neutral">Today</span>') + '</div>' +
+    (rows || '<div class="empty">' + icon('cal') + '<b>' + (hol ? 'Holiday: ' + esc(hol[1]) : 'No classes scheduled') + '</b><span>' + (hol ? 'The institute is closed.' : 'Enjoy the day, or catch up on recordings in the LMS.') + '</span></div>') + '</div></section>';
+}
+function attendanceCard() {
+  const subs = [['FR – Financial Reporting', 94], ['AA – Audit & Assurance', 88], ['FM – Financial Management', 90], ['Advanced Excel lab', 82], ['English for Work', 93]];
+  return '<section class="card"><div class="card-h"><h3>My attendance</h3><button class="btn sm ghost" data-a="goto" data-m="Attendance">Details</button></div><div class="card-b"><div class="att-wrap">' +
+    '<div class="donut" style="--p:91"><div><b>91%</b><span>Overall</span></div></div><div class="att-legend"><div><i style="background:#2E9E5B"></i>90% and above</div><div><i style="background:#D08A1E"></i>85–89%</div><div><i style="background:#D64545"></i>Below 85% (shortage)</div><p class="muted">Minimum required: 90%. Approved leave counts as present.</p></div></div>' +
+    subs.map(([l, v]) => { const c = v >= 90 ? '#2E9E5B' : v >= 85 ? '#D08A1E' : '#D64545'; return '<div class="bar-row"><div class="bl"><span>' + l + '</span><b style="color:' + c + '">' + v + '%</b></div><div class="bar"><i style="width:' + v + '%;background:' + c + '"></i></div></div>'; }).join('') + '</div></section>';
+}
+function tilesHTML() {
+  const T = [
+    ['t-green', 'Attendance', '91%', 'Minimum 90% · 1 shortage alert', 'Attendance', 'View attendance'],
+    ['t-rose', 'Fee instalment 3', 'Overdue', '₹ [AMOUNT] · was due 15 Dec', 'Fees & Finance', 'Pay now'],
+    ['t-blue', 'GCC Achievers', 'Diya Nair', 'ACCA FR prize, India · Sep 2026 sitting', 'Achievements & Student Life', 'See showcase'],
+    ['t-amber', 'Finthon 2027', '9 Jan', 'Registration closes 20 Dec', 'Notices & Events', 'Register']
+  ];
+  return '<div class="tiles">' + T.map(([c, l, v, n, go, cta]) => '<div class="tile ' + c + '"><span class="tl">' + l + '</span><b class="tv">' + v + '</b><span class="tn">' + n + '</span><button class="tbtn" data-a="goto" data-m="' + go + '">' + cta + '</button></div>').join('') + '</div>';
+}
+function quickHTML() {
+  const Q = [
+    ['monitor', 'KCG LMS', 'Session plans, course material, tests, recordings and results.', '<button class="btn primary sm" data-a="toast" data-m="Opening LMS: Trimester II (auto sign-on)">Trimester II · 2026–27</button><button class="btn sm" data-a="toast" data-m="Opening LMS: Trimester I">Trimester I · 2026–27</button>'],
+    ['bell', 'Institute email', 'aarav.shah@gccschool.in', '<button class="btn primary sm" data-a="toast" data-m="Opening institute email">Check email</button>'],
+    ['award', 'ACCA portal', 'ACCA ID: 1234567 · FR passed, AA and FM booked', '<button class="btn primary sm" data-a="toast" data-m="Opening myACCA in a new tab">Open myACCA</button><button class="btn sm" data-a="goto" data-m="Professional Exam Tracker (ACCA / CPA / EA)">My tracker</button>'],
+    ['globe', 'British Council', 'English for Work · week 9 of 18 · level B1', '<button class="btn primary sm" data-a="toast" data-m="Opening British Council portal">Open portal</button>']
+  ];
+  return '<div class="quick">' + Q.map(([ic, t, d, b]) => '<section class="card q"><div class="q-h"><span class="ni">' + icon(ic) + '</span><b>' + t + '</b></div><p>' + d + '</p><div class="q-b">' + b + '</div></section>').join('') + '</div>';
+}
+function noticesHTML() {
+  const N = { n: [['Fee instalment 3 due 15 Dec', 'Accounts · 7 Dec'], ['Library timings extended till 9 pm', 'Admin · 5 Dec']], e: [['FR mock exam 2 on 12 Dec', 'Exam cell · 9 Dec'], ['Trimester II exam schedule published', 'Exam cell · 8 Dec']] };
+  const E = { h: [['Guest session: IFRS updates', '28 Nov · Seminar hall'], ['ACCA results celebration', '30 Nov · Auditorium']], u: CAL_EVENTS.filter(([s, , t]) => s > TODAY && t === 'event').slice(0, 4).map(([s, l]) => [l, fmtDate(s)]) };
+  const tabbed = (title, ic, key, tabs, data) => '<section class="card"><div class="card-h tabbed"><h3 class="ttl">' + icon(ic) + title + '</h3><div class="mini-tabs">' + tabs.map(([k, l]) => '<button class="' + (S[key] === k ? 'on' : '') + '" data-a="mtab" data-k="' + key + '" data-v="' + k + '">' + l + '<span class="cnt">' + data[k].length + '</span></button>').join('') + '</div></div><div class="card-b">' +
+    (data[S[key]].length ? data[S[key]].map(([a, b]) => '<div class="list-item"><div class="li">' + icon(ic) + '</div><div><b>' + esc(a) + '</b><span class="m">' + esc(b) + '</span></div></div>').join('') : '<div class="muted" style="padding:12px 0">Nothing here yet.</div>') + '</div></section>';
+  return '<div class="grid">' + tabbed('Notices', 'bell', 'ntab', [['n', 'Notices'], ['e', 'Exam notices']], N) + tabbed('Events', 'cal', 'etab', [['h', 'Happenings'], ['u', 'Upcoming']], E) + '</div>';
+}
+const dsec = (t) => 'dsec-' + t.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+function tagSec(html, title) { return html.replace(/^<(\w+)/, '<$1 id="' + dsec(title) + '"' + (S.tab === title ? ' data-flash="1"' : '')); }
+function dashHTML(panels) {
+  const u = USERS[S.role];
+  const first = u[1].replace(/^(Prof\.|Mr\.|Ms\.|Dr\.)\s*/, '').split(' ')[0];
+  const hr = NOW.getHours(), greet = hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening';
+  if (S.role === 'student') {
+    return '<div class="page-head"><div><h1>' + greet + ', ' + esc(first) + '</h1><p>' + dayName(TODAY) + ' · ' + esc(u[2]) + '</p></div><span class="badge-proto">Sample data</span></div>' +
+      tilesHTML() + '<div class="grid">' + tagSec(classesHTML(), "Today's classes") + tagSec(attendanceCard(), 'Subject-wise attendance') + '</div>' +
+      tagSec(quickHTML(), 'Quick links') + tagSec(noticesHTML(), 'Notices and events') +
+      tagSec(panelHTML(panels.find((p) => p.title === 'My open tickets'), 'student/0/4'), 'My open tickets');
+  }
+  const sub = { faculty: 'Your classes, attendance to mark, results to send and tickets waiting for a reply.', hoi: 'Institute-wide view: attendance, at-risk students, approvals and escalations.' }[S.role];
+  let html = '<section class="welcome"><div class="wd">' + NOW.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }) + '</div><h2>' + greet + ', ' + esc(first) + '</h2><p>' + sub + '</p></section>';
+  html += '<div class="grid">' + tagSec(panelHTML(panels[0], S.role + '/0/0'), panels[0].title);
+  if (S.role === 'faculty') {
+    const pi = panels.findIndex((p) => p.title === 'Pending evaluations');
+    html += tagSec(classesHTML(), "Today's classes") + tagSec(panelHTML(panels[pi], S.role + '/0/' + pi).replace('card full', 'card'), 'Pending evaluations') + '</div>' + tagSec(noticesHTML(), 'Notices');
+  } else {
+    html += panels.slice(1).map((p, i) => tagSec(panelHTML(p, S.role + '/0/' + (i + 1)), p.title)).join('') + '</div>';
+  }
+  return html;
 }
 
 /* ---------- Views ---------- */
@@ -744,7 +1036,10 @@ function sideHTML() {
     html += '<div class="nav-group">' + g + '</div>';
     here.forEach((m) => {
       const i = names.indexOf(m), on = S.view === 'module' && i === S.mod, b = (BADGE[S.role] || {})[m];
-      html += '<button class="nav-item' + (on ? ' on' : '') + '" data-a="nav" data-i="' + i + '" title="' + esc(SHORT[m] || m) + '"' + (on ? ' aria-current="page"' : '') + '>' + icon(MI[m]) + '<span class="lbl">' + esc(SHORT[m] || m) + '</span>' + (b ? '<span class="count">' + b + '</span>' : '') + '</button>';
+      const kids = (SCR[S.role][m] || []).filter((p) => p.t !== 'K' && p.t !== 'LAD');
+      const hasKids = kids.length > 1, open = hasKids && (S.open[m] !== undefined ? S.open[m] : on);
+      html += '<button class="nav-item' + (on ? ' on' : '') + (open ? ' open' : '') + '" data-a="' + (hasKids ? 'navp' : 'nav') + '" data-i="' + i + '" title="' + esc(SHORT[m] || m) + '"' + (on ? ' aria-current="page"' : '') + (hasKids ? ' aria-expanded="' + open + '"' : '') + '>' + icon(MI[m]) + '<span class="lbl">' + esc(SHORT[m] || m) + '</span>' + (b ? '<span class="count">' + b + '</span>' : '') + (hasKids ? icon('down').replace('class="i"', 'class="i chev"') : '') + '</button>';
+      if (open) html += '<div class="subnav">' + kids.map((p) => '<button class="sub-item' + (on && S.tab === p.title ? ' on' : '') + '" data-a="navsub" data-i="' + i + '" data-t="' + esc(p.title) + '">' + esc(p.title) + '</button>').join('') + '</div>';
     });
   });
   html += '<div class="nav-group">Reference</div><button class="nav-item' + (S.view === 'flow' ? ' on' : '') + '" data-a="flow" title="Workflow map">' + icon('map') + '<span class="lbl">Workflow map</span></button>';
@@ -763,8 +1058,10 @@ function topHTML() {
   return '<header class="top"><button class="burger" data-a="burger" aria-label="Open menu">' + icon('menu') + '</button>' +
     '<div class="top-title">' + icon(S.view === 'flow' ? 'map' : MI[name]) + '<span>' + esc(title) + '</span></div>' +
     '<div class="search">' + icon('search') + '<input class="input" id="q" placeholder="Search modules — attendance, fees, results, tickets  (Ctrl+K)" value="' + esc(S.q) + '" autocomplete="off" aria-label="Search modules"><div class="search-res' + (hits.length ? ' show' : '') + '">' + hits.map(([m, i]) => '<button data-a="nav" data-i="' + i + '">' + icon(MI[m]) + esc(m) + '</button>').join('') + '</div></div>' +
-    '<div class="top-right">' +
-    '<div style="position:relative"><button class="icon-btn" data-a="bell" aria-label="Notifications, ' + notes.length + ' new">' + icon('bell') + '<span class="dot">' + notes.length + '</span></button><div class="pop' + (S.bell ? ' show' : '') + '"><div class="pop-h">Notifications<button data-a="bell">Mark all read</button></div>' + notes.map(([a, b, ic]) => '<div class="note-item"><span class="ni">' + icon(ic) + '</span><div><b>' + esc(a) + '</b><span>' + esc(b) + '</span></div></div>').join('') + '</div></div>' +
+    '<div class="top-right"><div class="top-icons">' + (S.role === 'student' ? '<button class="icon-btn" data-a="qr" aria-label="Scan class QR" title="Scan class QR">' + icon('qr') + '</button>' : '') +
+    '<button class="icon-btn" data-a="goto" data-m="Academic Calendar" aria-label="Calendar, ' + CAL_EVENTS.filter(([d]) => d >= TODAY && d.slice(0, 7) === TODAY.slice(0, 7)).length + ' this month" title="Calendar">' + icon('cal') + '<span class="dot" style="background:#5B2A86">' + CAL_EVENTS.filter(([d]) => d >= TODAY && d.slice(0, 7) === TODAY.slice(0, 7)).length + '</span></button>' +
+    (S.role === 'hoi' ? '<button class="icon-btn" data-a="goto" data-m="Applications & Requests" aria-label="3 approvals waiting" title="Approvals">' + icon('inbox') + '<span class="dot" style="background:#D08A1E">3</span></button>' : '<button class="icon-btn" data-a="goto" data-m="LMS, Exams & Results" aria-label="Pending tasks" title="Pending tasks">' + icon('clip') + '<span class="dot" style="background:#D08A1E">' + (S.role === 'student' ? 4 : 2) + '</span></button>') +
+    '</div><div style="position:relative"><button class="icon-btn" data-a="bell" aria-label="Notifications, ' + notes.length + ' new">' + icon('bell') + '<span class="dot">' + notes.length + '</span></button><div class="pop' + (S.bell ? ' show' : '') + '"><div class="pop-h">Notifications<button data-a="bell">Mark all read</button></div>' + notes.map(([a, b, ic]) => '<div class="note-item"><span class="ni">' + icon(ic) + '</span><div><b>' + esc(a) + '</b><span>' + esc(b) + '</span></div></div>').join('') + '</div></div>' +
     '<span class="vsep"></span>' +
     '<div style="position:relative"><button class="user-btn" data-a="umenu" aria-label="Account menu"><span class="avatar">' + u[0] + '</span><div><b>' + esc(u[1]) + '</b><span>' + ROLE_LONG[S.role] + '</span></div>' + icon('down') + '</button>' +
     '<div class="pop menu' + (S.umenu ? ' show' : '') + '"><div class="menu-head"><span class="avatar">' + u[0] + '</span><div><b>' + esc(u[1]) + '</b><span>' + esc(u[3]) + '</span><br><span class="role-pill">' + ROLE_LONG[S.role] + '</span></div></div>' +
@@ -781,15 +1078,9 @@ function moduleHTML() {
   const tabs = panels.filter((p) => p.t !== 'K' && p.t !== 'LAD');
   const filter = S.role === 'student' ? '' : '<select class="filter" data-a="prog" aria-label="Programme filter">' + ['All programmes', 'AEIAP', 'AEUAP', 'AEUTP'].map((p) => '<option' + (S.prog === p ? ' selected' : '') + '>' + p + '</option>').join('') + '</select>';
   const isDash = name === 'Dashboard (Home)';
+  if (isDash) return dashHTML(panels);
   let html;
-  if (isDash) {
-    const u = USERS[S.role];
-    const first = u[1].replace(/^(Prof\.|Mr\.|Ms\.|Dr\.)\s*/, '').split(' ')[0];
-    const sub = { student: 'Here is your day: classes, attendance, exams and anything that needs you.', faculty: 'Your classes, attendance to mark, results to send and tickets waiting for a reply.', hoi: 'Institute-wide view: attendance, at-risk students, approvals and escalations.' }[S.role];
-    html = '<section class="welcome"><div class="wd">' + NOW.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }) + '</div><h2>Welcome back, ' + esc(first) + '</h2><p>' + sub + '</p></section>';
-    html += '<div class="sec-h"><h2>' + esc(panels[0] && panels[0].t === 'K' ? panels[0].title : 'Overview') + '</h2><div class="chips">' + filter.replace('class="filter"', 'class="filter" style="height:40px;border-radius:20px"') +
-      '<button data-a="toast" data-m="Date picker opens here">' + icon('cal') + 'Custom Date</button>' + ['Overall', 'This Week', 'Today'].map((x) => '<button class="' + (S.period === x ? 'on' : '') + '" data-a="period" data-v="' + x + '">' + x + '</button>').join('') + '</div></div>';
-  } else {
+  {
     html = '<div class="page-head"><div><h1>' + esc(name) + '</h1>' + (lk ? '<p>' + esc(lk[ri]) + '.</p>' : '') + '</div><div style="display:flex;gap:10px;align-items:center">' + filter + '<span class="badge-proto">Sample data</span></div></div>';
   }
   if (lk && !isDash) html += '<div class="who">' + ['Student', 'Faculty', 'HOI'].map((w, i) => '<div class="who-card' + (i === ri ? ' me' : '') + '"><span class="role-ic">' + icon(ROLE_IC[w]) + '</span><div><b>' + w + (i === ri ? ' · you' : '') + '</b>' + esc(lk[i]) + '</div></div>').join('') + '</div>';
@@ -822,13 +1113,14 @@ function render() {
     app.innerHTML = S.view === 'flow' ? '<div class="content" style="margin:0 auto">' + flowHTML() + '</div>' : loginHTML();
     return;
   }
-  app.innerHTML = '<div class="shell' + (S.collapsed && window.innerWidth > 900 ? ' collapsed' : '') + '">' + sideHTML() + '<div class="main">' + topHTML() + '<main class="content">' + (S.view === 'flow' ? flowHTML() : moduleHTML()) + '</main></div></div>';
+  app.innerHTML = '<div class="shell' + (S.collapsed && window.innerWidth > 900 ? ' collapsed' : '') + '">' + sideHTML() + '<div class="main">' + topHTML() + '<main class="content">' + (S.view === 'flow' ? flowHTML() : moduleHTML()) + '</main></div></div>' + modalHTML();
   if (focused) { const q = document.getElementById('q'); q.focus(); q.setSelectionRange(q.value.length, q.value.length); }
 }
 
 /* ---------- Events ---------- */
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-a]');
+  if (b && b.dataset.a === 'noop' && !e.target.closest('[data-a]:not([data-a="noop"])')) return;
   if (!b) { if (e.target.closest('.search, .pop')) return; if (S.bell || S.umenu || S.q) set({ bell: false, umenu: false, q: '' }); return; }
   const a = b.dataset.a, k = b.dataset.k;
   if (a === 'sel' || a === 'prog') return;
@@ -842,10 +1134,30 @@ document.addEventListener('click', (e) => {
   if (a === 'flowGuest') return set({ view: 'flow' });
   if (a === 'back') return set({ view: 'module' });
   if (a === 'tab') return set({ tab: b.dataset.t });
+  if (a === 'navp') { const i = +b.dataset.i, m = SUB[S.role][i], cur = S.view === 'module' && S.mod === i; const isOpen = S.open[m] !== undefined ? S.open[m] : cur; S.open[m] = cur ? !isOpen : true; window.scrollTo(0, 0); return set({ mod: i, tab: 'all', view: 'module', q: '', navOpen: cur ? S.navOpen : false }); }
+  if (a === 'navsub') {
+    const i = +b.dataset.i, m = SUB[S.role][i];
+    S.open[m] = true;
+    if (m !== 'Dashboard (Home)') window.scrollTo(0, 0);
+    set({ mod: i, tab: b.dataset.t, view: 'module', navOpen: false, q: '' });
+    if (m === 'Dashboard (Home)') { const el = document.getElementById(dsec(b.dataset.t)); if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); } }
+    return;
+  }
+  if (a === 'goto') { const i = SUB[S.role].indexOf(b.dataset.m); if (i < 0) return toast('Not available for this role'); window.scrollTo(0, 0); return set({ mod: i, tab: 'all', view: 'module', navOpen: false, q: '' }); }
+  if (a === 'day') return set({ dayOff: +b.dataset.d === 0 ? 0 : S.dayOff + +b.dataset.d });
+  if (a === 'mtab') return set({ [b.dataset.k]: b.dataset.v });
+  if (a === 'modalx') return set({ modal: null });
+  if (a === 'qr') return set({ qr: true, qrDone: false });
+  if (a === 'qrx') return set({ qr: false });
+  if (a === 'qrscan') { set({ qrDone: true }); return toast('Attendance marked'); }
+  if (a === 'qrnew') { set({ qrSeed: S.qrSeed + 1, qrScans: Math.min(32, S.qrScans + 3) }); return toast('New code shown'); }
   if (a === 'calv') return set({ calView: b.dataset.v });
-  if (a === 'calnav') { const d = new Date(S.calY, S.calM + +b.dataset.d, 1); return set({ calY: d.getFullYear(), calM: d.getMonth() }); }
+  if (a === 'calnav') {
+    if (S.calView === 'week') { const nd = addDays(S.calDay, 7 * +b.dataset.d); const [y, m] = nd.split('-').map(Number); return set({ calDay: nd, calY: y, calM: m - 1 }); }
+    const d = new Date(S.calY, S.calM + +b.dataset.d, 1); return set({ calY: d.getFullYear(), calM: d.getMonth() });
+  }
   if (a === 'caltoday') return set({ calView: 'month', calY: NOW.getFullYear(), calM: NOW.getMonth(), calDay: TODAY });
-  if (a === 'calday' || a === 'calgo') { const [y, m] = k.split('-').map(Number); return set({ calDay: k, calY: y, calM: m - 1, calView: 'month' }); }
+  if (a === 'calday' || a === 'calgo') { const [y, m] = k.split('-').map(Number); return set({ calDay: k, calY: y, calM: m - 1, modal: k }); }
   if (a === 'calmon') return set({ calView: 'month', calY: +b.dataset.y, calM: +b.dataset.m, calDay: ymd(+b.dataset.y, +b.dataset.m, 1) });
   if (a === 'burger') return set({ navOpen: !S.navOpen });
   if (a === 'collapse') { localStorage.setItem('gcc.side', S.collapsed ? '0' : '1'); return set({ collapsed: !S.collapsed }); }
@@ -861,6 +1173,8 @@ document.addEventListener('click', (e) => {
 document.addEventListener('change', (e) => {
   const t = e.target;
   if (t.dataset && t.dataset.a === 'sel') S.sel[t.dataset.k] = +t.value;
+  if (t.dataset && t.dataset.a === 'caljump' && t.value) { const [y, m] = t.value.split('-').map(Number); set({ calY: y, calM: m - 1, calDay: ymd(y, m - 1, 1), calView: S.calView === 'week' ? 'week' : 'month' }); }
+  if (t.dataset && t.dataset.a === 'dayjump' && t.value) { const [y, m, d] = t.value.split('-').map(Number), [ty, tm, td] = TODAY.split('-').map(Number); set({ dayOff: Math.round((new Date(y, m - 1, d) - new Date(ty, tm - 1, td)) / 86400000) }); }
   if (t.dataset && t.dataset.a === 'prog') { set({ prog: t.value }); toast('Showing ' + t.value); }
 });
 /* Sign in: the role is looked up from the account, not chosen by the user */
@@ -880,7 +1194,7 @@ window.addEventListener('resize', () => { if (S.role && S.collapsed) render(); }
 document.addEventListener('keydown', (e) => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k' && S.role) { e.preventDefault(); document.getElementById('q').focus(); return; }
   if (e.key === '/' && S.role && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') { e.preventDefault(); document.getElementById('q').focus(); }
-  if (e.key === 'Escape' && (S.bell || S.umenu || S.q)) set({ bell: false, umenu: false, q: '' });
+  if (e.key === 'Escape' && (S.bell || S.umenu || S.q || S.modal || S.qr)) set({ bell: false, umenu: false, q: '', modal: null, qr: false });
 });
 document.addEventListener('input', (e) => { if (e.target.id === 'q') set({ q: e.target.value }); });
 render();

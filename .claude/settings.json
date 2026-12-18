@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(grep -o \"<button class=\\\\\"user-btn\\\\\".\\\\{0,200\\\\}\" index.html)",
+      "mcp__claude-in-chrome__tabs_create_mcp",
+      "ClaudeInChromeDomain(127.0.0.1:8765)"
+    ]
+  }
+}
