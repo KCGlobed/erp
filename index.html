@@ -360,6 +360,13 @@ td.act{text-align:right;white-space:nowrap}
 [id^="dsec-"]{scroll-margin-top:calc(var(--head-h) + 16px)}
 .flash{animation:flash 1.6s ease}
 @keyframes flash{0%,40%{box-shadow:0 0 0 3px var(--brand-100),var(--shadow)}100%{box-shadow:var(--shadow)}}
+/* faculty guidance strip */
+.how{background:var(--brand-50);border:1px solid var(--brand-100);border-radius:12px;padding:12px 16px;display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
+.how b{display:flex;align-items:center;gap:8px;color:var(--brand-600);font-size:13.5px;white-space:nowrap;padding-top:1px}
+.how ol{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;flex:1 1 420px;font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+.how li::marker{color:var(--brand);font-weight:700}
+.card-h .sub{font-size:12.5px;line-height:1.4}
+.list-item .btn{flex:none}
 /* sidebar submenus */
 .nav-item .chev{margin-left:auto;width:16px;height:16px;transition:transform .15s}
 .nav-item.open .chev{transform:rotate(180deg)}
@@ -639,6 +646,7 @@ const IC = {
   logout: '<path d="M15 4h4v16h-4"/><path d="M10 8l-4 4 4 4M6 12h10"/>',
   map: '<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
   right: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/>',
   ok: '<path d="M5 12l5 5 9-10"/>',
   upload: '<path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v4h16v-4"/>',
   down: '<path d="M6 9l6 6 6-6"/>',
@@ -752,6 +760,76 @@ SCR.student['LMS, Exams & Results'].push(
   F('Apply for rechecking', ['Exam|select|Trimester I end-term', 'Paper|select|FR,AA,FM', 'Reason|area'], 'Apply'),
   F('Supplementary / re-sit exam form', ['Exam|select|Trimester I end-term', 'Paper|select|FR,AA,FM', 'Reason|select|Failed,Absent with approved leave'], 'Apply')
 );
+/* ---------- Faculty guidance: plain-language steps, panel hints and a daily to-do ---------- */
+const HOWTO = {
+  'Dashboard (Home)': ['Start with "Your to-do today". It lists what needs you, most urgent first.', 'Click Go on any item to open the right page.', 'Come back here any time from Dashboard in the sidebar.'],
+  'My Profile & Account': ['Keep your phone, email and qualifications up to date.', 'To take leave, fill "Apply for leave". The HOI approves it.', 'Track the answer under "My leave".'],
+  'Programme Structure & Batches': ['See which batches and papers you teach.', 'Open a batch to see every student with attendance and mock average.', 'Students marked "At risk" need extra attention.'],
+  'Academic Calendar': ['See exams, holidays, ACCA sittings and events by month.', 'Click any date to see what is on that day.', 'Use Week or List view to plan your classes.'],
+  'Courses & Course Material': ['Upload the session plan and material at least 1 day before class.', 'After teaching a topic, click "Mark done".', 'Upload the class recording on the same day.'],
+  'Timetable & Classes': ['Check your weekly timetable.', 'Need an extra class, a reschedule or a substitute? Fill "Class request".', 'The HOI approves it. Track it under "My requests".'],
+  'Attendance': ['Mark each student Present, Absent or Late during class. Or show the class QR code so students mark themselves.', 'Save before the class ends. After that, changes need HOI approval.', 'Students below 90% appear in the shortage list. Send them an alert.'],
+  'LMS, Exams & Results': ['Create tests and assignments in the LMS.', 'Check scores, add weak topics and a short remark.', 'Click "Send to student + parent". The email log shows if it was delivered.'],
+  'Professional Exam Tracker (ACCA / CPA / EA)': ['See which students booked an ACCA / CPA / EA paper.', 'Use the mock average to decide if a student is ready.', 'Click "Mark ready" only when the student can sit the exam.'],
+  'Skill Labs & Tool Certifications': ['See your lab schedule (Excel, Power BI).', 'Open each submitted practical.', 'Click "Enter score". The student sees it straight away.'],
+  'Applications & Requests': ['Student leave and on-duty requests come to you first.', 'Click Approve if it is genuine. It then goes to the HOI for final approval.', 'Track other requests from your batches below.'],
+  'Faculty Feedback': ['See your average rating from students.', 'Read the comments from each week.', 'Use suggestions to improve your next classes.'],
+  'Mentoring & Parent Connect': ['See your mentees. "At risk" means they need a session soon.', 'After each meeting, click "Log session" and add notes.', 'Record every call or email with a parent in the parent connect log.'],
+  'Support & Escalation Matrix': ['Student tickets come to you first (Level 1). Reply within 1 working day.', 'If you cannot solve it, use "Escalate to HOI" and explain what you tried.', 'If time runs out, the ticket moves to the HOI automatically.'],
+  'Notices & Events': ['Write a short notice to one batch or all your batches.', 'Choose how to send it: app, email or WhatsApp.', 'Read institute notices from the HOI below.'],
+  'Faculty SOP': ['Read the SOP: the rules every faculty member follows.', 'Click accept once you have read it.', 'Check your monthly compliance score at the bottom.']
+};
+const HINTS = {
+  'Dashboard (Home)|Today at a glance': 'Numbers update through the day.',
+  "Dashboard (Home)|Today's classes": 'Mark attendance for each class before it ends.',
+  'Dashboard (Home)|Pending evaluations': 'Tests and assignments waiting for your marks.',
+  'My Profile & Account|Apply for leave': 'Goes to the HOI for approval.',
+  'Programme Structure & Batches|Students · Batch A2': 'Mock average is out of 100. "At risk" = low attendance or low scores.',
+  'Courses & Course Material|Syllabus coverage against plan': 'Topics done ÷ topics planned so far.',
+  'Courses & Course Material|Session plan · FR · A2': 'Click "Mark done" after you finish teaching a topic.',
+  'Timetable & Classes|Class request': 'Sent to the HOI. You get a reply in the app.',
+  'Attendance|Class QR attendance': 'Students scan this from their phone to mark themselves present.',
+  'Attendance|Shortage list (below 90%)': 'One click alerts the student, the parent and the mentor.',
+  'Attendance|Attendance corrections sent to HOI': 'Use this when attendance was saved wrongly.',
+  'LMS, Exams & Results|Results · FR mock 1 · A2': 'Check scores and remarks, then send. Parents get the same email.',
+  'LMS, Exams & Results|Email log': 'If an email failed, click Resend.',
+  'Professional Exam Tracker (ACCA / CPA / EA)|Exam readiness · AA · Mar 2027': 'Ready = the student can sit the paper with a good chance to pass.',
+  'Applications & Requests|Student leave and on-duty to approve': 'You approve first. The HOI gives the final approval.',
+  'Support & Escalation Matrix|Tickets assigned to me (Level 1)': 'Time left = time before the ticket moves to the HOI.',
+  'Support & Escalation Matrix|Escalate to HOI': 'Write what you tried, so the HOI does not ask again.',
+  'Mentoring & Parent Connect|My mentees': '"At risk" mentees need a session this week.',
+  'Faculty SOP|My compliance this month': 'Target: 100% on each line.'
+};
+// Plainer titles and column names for faculty
+(() => {
+  const F = SCR.faculty;
+  const ren = (m, from, to) => { const p = F[m].find((x) => x.title === from); if (p) p.title = to; };
+  ren('Dashboard (Home)', 'Today', 'Today at a glance');
+  ren('Attendance', 'Correction requests to HOI', 'Attendance corrections sent to HOI');
+  ren('Applications & Requests', 'Leave / on-duty (first level)', 'Student leave and on-duty to approve');
+  ren('Support & Escalation Matrix', 'Escalations I raised', 'Tickets I sent to HOI');
+  Object.values(F).flat().forEach((p) => { if (p.cols) p.cols = p.cols.map((c) => c === 'Mock avg' ? 'Mock average' : c === 'Booked' ? 'Exam booked' : c); });
+  Object.entries(F).forEach(([m, ps]) => ps.forEach((p) => { const h = HINTS[m + '|' + p.title]; if (h) p.hint = h; }));
+})();
+const TODO = [
+  ['check', 'Mark attendance: FR · A3 (11:45) and FR revision · A2 (15:00)', 'Before each class ends', 'Attendance', 'Urgent'],
+  ['life', 'Reply to ticket T-1047 (Kabir Mehta · attendance 2 Dec)', '2 hours left before it moves to the HOI', 'Support & Escalation Matrix', 'Urgent'],
+  ['monitor', 'Send FR mock 1 results to 18 students and parents', 'Marks are ready to send', 'LMS, Exams & Results', 'Due'],
+  ['clip', 'Evaluate FR case study 3 · A3 (19 submissions)', 'Due 13 Dec', 'LMS, Exams & Results', 'Due'],
+  ['inbox', 'Approve 2 student leave / on-duty requests', 'You approve first, then the HOI', 'Applications & Requests', 'Pending'],
+  ['shield', 'Accept the Faculty SOP v2.1', 'Takes 2 minutes', 'Faculty SOP', 'Pending']
+];
+function todoHTML() {
+  return '<section class="card full"><div class="card-h"><div><h3>Your to-do today</h3><div class="sub">Most urgent first. Click Go to open the right page.</div></div><span class="chip neutral">' + TODO.length + ' items</span></div><div class="card-b">' +
+    TODO.map(([ic, t, n, m, st], k) => '<div class="list-item"><span class="li">' + icon(ic) + '</span><div><b>' + (k + 1) + '. ' + esc(t) + '</b><span class="m">' + esc(n) + '</span></div><span class="chip ' + (st === 'Urgent' ? 'bad' : st === 'Due' ? 'warn' : 'neutral') + '">' + st + '</span><button class="btn sm" data-a="goto" data-m="' + esc(m) + '">Go ' + icon('right') + '</button></div>').join('') +
+    '</div></section>';
+}
+function howHTML(name) {
+  const steps = HOWTO[name];
+  if (S.role !== 'faculty' || !steps) return '';
+  return '<section class="how" aria-label="How to use this page"><b>' + icon('info') + 'How to use this page</b><ol>' + steps.map((s) => '<li>' + esc(s) + '</li>').join('') + '</ol></section>';
+}
+
 /* ---------- State ---------- */
 const S = { role: null, mod: 0, tab: 'all', prog: 'All programmes', view: 'module', done: {}, sent: {}, sel: {}, att: {}, acked: false, calView: 'month', calY: NOW.getFullYear(), calM: NOW.getMonth(), calDay: TODAY, collapsed: localStorage.getItem('gcc.side') === '1', period: 'Overall', dayOff: 0, modal: null, qr: false, qrDone: false, qrSeed: 7, qrScans: 24, ntab: 'n', etab: 'u', open: {}, navOpen: false, bell: false, umenu: false, q: '', email: '', err: '', busy: false, showPw: false };
 const set = (patch) => { Object.assign(S, patch); render(); };
@@ -765,7 +843,7 @@ function toast(msg) {
 
 /* ---------- Panels ---------- */
 function panelHTML(p, id) {
-  const head = (extra) => '<div class="card-h"><div><h3>' + esc(p.title) + '</h3></div>' + (extra || '') + '</div>';
+  const head = (extra) => '<div class="card-h"><div><h3>' + esc(p.title) + '</h3>' + (p.hint ? '<div class="sub">' + esc(p.hint) + '</div>' : '') + '</div>' + (extra || '') + '</div>';
   if (p.t === 'K') {
     const COLORS = ['#6E44B8', '#3B82F6', '#2D8BA8', '#F0A029', '#EC7F86', '#2E9E5B', '#F07A2B', '#7C6FD6', '#2E7D4F'];
     return '<div class="kpis full" style="grid-column:1/-1">' + p.items.map(([a, b, c], i) => {
@@ -999,6 +1077,7 @@ function dashHTML(panels) {
   }
   const sub = { faculty: 'Your classes, attendance to mark, results to send and tickets waiting for a reply.', hoi: 'Institute-wide view: attendance, at-risk students, approvals and escalations.' }[S.role];
   let html = '<section class="welcome"><div class="wd">' + NOW.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }) + '</div><h2>' + greet + ', ' + esc(first) + '</h2><p>' + sub + '</p></section>';
+  if (S.role === 'faculty') html += howHTML('Dashboard (Home)') + todoHTML();
   html += '<div class="grid">' + tagSec(panelHTML(panels[0], S.role + '/0/0'), panels[0].title);
   if (S.role === 'faculty') {
     const pi = panels.findIndex((p) => p.title === 'Pending evaluations');
@@ -1084,6 +1163,7 @@ function moduleHTML() {
     html = '<div class="page-head"><div><h1>' + esc(name) + '</h1>' + (lk ? '<p>' + esc(lk[ri]) + '.</p>' : '') + '</div><div style="display:flex;gap:10px;align-items:center">' + filter + '<span class="badge-proto">Sample data</span></div></div>';
   }
   if (lk && !isDash) html += '<div class="who">' + ['Student', 'Faculty', 'HOI'].map((w, i) => '<div class="who-card' + (i === ri ? ' me' : '') + '"><span class="role-ic">' + icon(ROLE_IC[w]) + '</span><div><b>' + w + (i === ri ? ' · you' : '') + '</b>' + esc(lk[i]) + '</div></div>').join('') + '</div>';
+  html += howHTML(name);
   if (tabs.length > 1 && !isDash) html += '<div class="tabs" role="tablist"><button class="tab' + (S.tab === 'all' ? ' on' : '') + '" data-a="tab" data-t="all">All</button>' + tabs.map((p) => '<button class="tab' + (S.tab === p.title ? ' on' : '') + '" data-a="tab" data-t="' + esc(p.title) + '">' + esc(p.title) + '</button>').join('') + '</div>';
   const shown = panels.map((p, i) => [p, i]).filter(([p]) => S.tab === 'all' || p.title === S.tab || (p.t === 'K'));
   html += '<div class="grid">' + shown.map(([p, i]) => panelHTML(p, S.role + '/' + S.mod + '/' + i)).join('') + '</div>';
